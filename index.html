@@ -214,6 +214,7 @@ section{margin-top:28px}
 .lan-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
 .lan-card label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--tx2)}
 .lan-card input,.lan-card select,.lan-card textarea{background:#0f1526;border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:10px;font-size:16px;font-family:inherit;width:100%}
+.lan-metrica-op{display:grid;grid-template-columns:58px minmax(0,1fr);gap:6px}.lan-metrica-op select{min-width:0}.lan-metrica-tem{font-size:11px;font-weight:700;color:#6fbf8f}.lan-metrica-tem.sub{color:#ff7a66}
 .lan-grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
 .lan-sdr{display:grid;grid-template-columns:minmax(0,1fr) 58px 70px 44px;gap:6px;align-items:center;margin-bottom:10px}
 .lan-sdr-nome,.lan-sdr-opps{min-width:0}
@@ -328,14 +329,15 @@ footer{margin-top:44px;text-align:center;color:var(--tx2);font-size:12px}
 <div id="lan-sdrs"></div>
 <div class="lan-hint">Escolha + para somar ou − para retirar em cada pessoa. A subtração afeta apenas os OPPs de hoje.</div>
 <div><button class="btn sec" id="lan-add" type="button">+ Adicionar SDR</button></div>
+<div class="lan-hint">Nos indicadores, escolha + para somar ou − para corrigir. As alterações valem para o dia de hoje do time escolhido.</div>
 <div class="lan-grid3">
-<label>Atrasados (pessoas · −5)<input id="lan-atrasos" type="number" min="0" inputmode="numeric" value="0"></label>
-<label>Faltas (pessoas · −10)<input id="lan-faltas" type="number" min="0" inputmode="numeric" value="0"></label>
-<label>Dentro do GRID (pessoas · +2)<input id="lan-grid" type="number" min="0" inputmode="numeric" value="0"></label>
-<label>Forecast na plataforma (pessoas · +2)<input id="lan-forecast" type="number" min="0" inputmode="numeric" value="0"></label>
-<label>OPPs plan preenchido (pessoas · +3)<input id="lan-oppsplan" type="number" min="0" inputmode="numeric" value="0"></label>
-<label>Corrida da eficiência (pessoas · +2)<input id="lan-corrida" type="number" min="0" inputmode="numeric" value="0"></label>
-<label>🚩 Meta do mês batida (pessoas · +2/dia)<input id="lan-meta" type="number" min="0" inputmode="numeric" value="0"></label>
+<label>Atrasados (pessoas · −5)<span class="lan-metrica-op"><select id="lan-atrasos-op" aria-label="Operação para Atrasados (pessoas · −5): somar ou retirar"><option value="add">+</option><option value="sub">−</option></select><input id="lan-atrasos" type="number" min="0" step="1" inputmode="numeric" value="0"></span><span id="lan-atrasos-tem" class="lan-metrica-tem"></span></label>
+<label>Faltas (pessoas · −10)<span class="lan-metrica-op"><select id="lan-faltas-op" aria-label="Operação para Faltas (pessoas · −10): somar ou retirar"><option value="add">+</option><option value="sub">−</option></select><input id="lan-faltas" type="number" min="0" step="1" inputmode="numeric" value="0"></span><span id="lan-faltas-tem" class="lan-metrica-tem"></span></label>
+<label>Dentro do GRID (pessoas · +2)<span class="lan-metrica-op"><select id="lan-grid-op" aria-label="Operação para Dentro do GRID (pessoas · +2): somar ou retirar"><option value="add">+</option><option value="sub">−</option></select><input id="lan-grid" type="number" min="0" step="1" inputmode="numeric" value="0"></span><span id="lan-grid-tem" class="lan-metrica-tem"></span></label>
+<label>Forecast na plataforma (pessoas · +2)<span class="lan-metrica-op"><select id="lan-forecast-op" aria-label="Operação para Forecast na plataforma (pessoas · +2): somar ou retirar"><option value="add">+</option><option value="sub">−</option></select><input id="lan-forecast" type="number" min="0" step="1" inputmode="numeric" value="0"></span><span id="lan-forecast-tem" class="lan-metrica-tem"></span></label>
+<label>OPPs plan preenchido (pessoas · +3)<span class="lan-metrica-op"><select id="lan-oppsplan-op" aria-label="Operação para OPPs plan preenchido (pessoas · +3): somar ou retirar"><option value="add">+</option><option value="sub">−</option></select><input id="lan-oppsplan" type="number" min="0" step="1" inputmode="numeric" value="0"></span><span id="lan-oppsplan-tem" class="lan-metrica-tem"></span></label>
+<label>Corrida da eficiência (pessoas · +2)<span class="lan-metrica-op"><select id="lan-corrida-op" aria-label="Operação para Corrida da eficiência (pessoas · +2): somar ou retirar"><option value="add">+</option><option value="sub">−</option></select><input id="lan-corrida" type="number" min="0" step="1" inputmode="numeric" value="0"></span><span id="lan-corrida-tem" class="lan-metrica-tem"></span></label>
+<label>🚩 Meta do mês batida (pessoas · +2/dia)<span class="lan-metrica-op"><select id="lan-meta-op" aria-label="Operação para 🚩 Meta do mês batida (pessoas · +2/dia): somar ou retirar"><option value="add">+</option><option value="sub">−</option></select><input id="lan-meta" type="number" min="0" step="1" inputmode="numeric" value="0"></span><span id="lan-meta-tem" class="lan-metrica-tem"></span></label>
 </div>
 <div class="lan-pontos">Pontos estimados do dia após salvar: <b id="lan-pts">0</b></div>
 <div class="lan-actions">
@@ -708,17 +710,43 @@ const tot = sdrTotal(nome); b.classList.toggle('sub', sub && raw > 0); b.classLi
 b.textContent = tot === null ? '' : raw > 0 ? 'Hoje: ' + tot + (sub ? ' − ' : ' + ') + raw + ' = ' + (tot + (sub ? -raw : raw)) : 'Hoje: ' + tot;
 });
 }
+const LAN_METRICAS = [
+  { id:'lan-atrasos', campo:'atrasos', nome:'Atrasados' },
+  { id:'lan-faltas', campo:'faltas', nome:'Faltas' },
+  { id:'lan-grid', campo:'grid', nome:'Dentro do GRID' },
+  { id:'lan-forecast', campo:'forecast', nome:'Forecast na plataforma' },
+  { id:'lan-oppsplan', campo:'oppsPlan', nome:'OPPs plan' },
+  { id:'lan-corrida', campo:'corrida', nome:'Corrida da eficiência' },
+  { id:'lan-meta', campo:'meta', nome:'Meta do mês batida' }
+];
+function lanValorMetrica(id){
+  const valor = Number($(id).value || 0);
+  return $(id + '-op').value === 'sub' ? -valor : valor;
+}
+function lanDiaAtual(){
+  const dia = (C.dias || []).find(d => d.data === hojeISO());
+  return dia && dia.porTime && dia.porTime[$('lan-time').value] || {};
+}
+function lanRefreshMetricas(antigo){
+  LAN_METRICAS.forEach(m => {
+    const atual = Number(antigo[m.campo]) || 0, delta = lanValorMetrica(m.id);
+    const el = $(m.id + '-tem');
+    el.classList.toggle('sub', delta < 0);
+    el.textContent = delta ? 'Hoje: ' + atual + (delta < 0 ? ' − ' : ' + ') + Math.abs(delta) + ' = ' + (atual + delta) : 'Hoje: ' + atual;
+  });
+}
 function lanUpdate(){
 const time = $('lan-time').value, data = hojeISO(), dia = (C.dias || []).find(d => d.data === data);
 const antigo = dia && dia.porTime && dia.porTime[time] || {};
 const valores = {};
 (C.sdrDiario || []).filter(x => x.data === data && x.time === time).forEach(x => { const n=String(x.sdr).trim().toLowerCase(); valores[n]=(valores[n]||0)+(+x.opps||0); });
 lanSdrRows().forEach(x => { const n=x.nome.toLowerCase(); valores[n]=(valores[n]||0)+x.opps; });
-const n = id => Number($(id).value || 0);
+const n = lanValorMetrica;
 const total = Object.values(valores).reduce((a,b)=>a+b,0);
 const m3 = Object.values(valores).filter(x=>x>0 && x<3).length;
 $('lan-pts').textContent = total - 5*((+antigo.atrasos||0)+n('lan-atrasos')) - 10*((+antigo.faltas||0)+n('lan-faltas')) + 2*((+antigo.grid||0)+n('lan-grid')) + 2*((+antigo.forecast||0)+n('lan-forecast')) + 3*((+antigo.oppsPlan||0)+n('lan-oppsplan')) + 2*((+antigo.corrida||0)+n('lan-corrida')) + 2*((+antigo.meta||0)+n('lan-meta')) - m3;
 lanRefreshTem();
+lanRefreshMetricas(antigo);
 }
 function lanMensagem(){
 const t = C.times.find(x => x.id === $('lan-time').value) || C.times[0];
@@ -810,7 +838,7 @@ function montaPayload(){
 const t = C.times.find(x => x.id === $('lan-time').value) || C.times[0];
 const hoje = new Date();
 const rows = lanSdrRows();
-const num = id => +$(id).value || 0;
+const num = lanValorMetrica;
 return {
 modo: 'somar',
 data: hoje.getFullYear() + '-' + String(hoje.getMonth() + 1).padStart(2, '0') + '-' + String(hoje.getDate()).padStart(2, '0'),
@@ -835,6 +863,10 @@ for (const id of ['lan-atrasos','lan-faltas','lan-grid','lan-forecast','lan-opps
  const raw = $(id).value;
  if (raw !== '' && (!Number.isInteger(Number(raw)) || Number(raw) < 0)){ alert('Informe quantidades inteiras e não negativas nos demais campos.'); return; }
 }
+const metricasHoje = lanDiaAtual();
+for (const m of LAN_METRICAS){
+ if ((Number(metricasHoje[m.campo]) || 0) + lanValorMetrica(m.id) < 0){ alert('Não é possível retirar mais em ' + m.nome + ' do que o time possui hoje.'); return; }
+}
 const rows = lanSdrRows(), nomes = new Set();
 for (const r of rows){
  if (!Number.isInteger(r.opps) || !Number.isFinite(r.opps)) { alert('Use apenas números inteiros de OPPs.'); return; }
@@ -851,7 +883,7 @@ function liberarControles(){ controles.forEach(c => { c.disabled = false; }); }
 let finalizado = false;
 function sucesso(msg){ if(finalizado) return; finalizado = true; btn.textContent = 'Salvo na planilha';
  document.querySelectorAll('#lan-sdrs .lan-sdr-opps').forEach(x => x.value = '');
- ['lan-atrasos','lan-faltas','lan-grid','lan-forecast','lan-oppsplan','lan-corrida','lan-meta'].forEach(id => $(id).value = '0');
+ LAN_METRICAS.forEach(m => { $(m.id).value = '0'; $(m.id + '-op').value = 'add'; });
  pullDados(); setTimeout(() => { liberarControles(); btn.textContent = '🚀 Lançar no contest'; lanUpdate(); }, 2500);
 }
 function falha(msg){ if(finalizado) return; finalizado = true; liberarControles(); btn.textContent = 'Falha ao salvar — confira os valores'; alert(msg); }
@@ -873,7 +905,7 @@ setTimeout(function(){ if (!finalizado){ btn.textContent = 'Resultado incerto �
 function resumoLancamento(){
 const t = C.times.find(x => x.id === $('lan-time').value) || C.times[0];
 const rows = lanSdrRows();
-const num = id => +$(id).value || 0;
+const num = lanValorMetrica;
 const hoje = new Date();
 const label = String(hoje.getDate()).padStart(2, '0') + '/' + String(hoje.getMonth() + 1).padStart(2, '0');
 return 'CONTEST ' + label + ' — ' + t.nome + ' (lançamento)' + '\n' +
@@ -912,8 +944,8 @@ lanUpdate();
 function renderLan(){
 $('lan-time').innerHTML = C.times.map(t => `<option value="${t.id}">${t.nome} — Cap. ${t.capitao}</option>`).join('');
 renderSdrRows();
-['lan-atrasos','lan-faltas','lan-grid','lan-forecast','lan-oppsplan','lan-corrida','lan-meta'].forEach(id => {
-$(id).addEventListener('input', lanUpdate); $(id).addEventListener('change', lanUpdate);
+LAN_METRICAS.forEach(m => {
+[m.id, m.id + '-op'].forEach(id => { $(id).addEventListener('input', lanUpdate); $(id).addEventListener('change', lanUpdate); });
 });
 $('lan-time').addEventListener('change', renderSdrRows);
 $('lan-add').addEventListener('click', () => { addSdrRow(); lanUpdate(); });

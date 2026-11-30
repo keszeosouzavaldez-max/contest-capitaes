@@ -35,3 +35,10 @@ O app lê/grava na planilha via Apps Script (JSONP). O deploy do Apps Script pre
 **Placar 0 a 0:** só contam lançamentos a partir do início da temporada (25/11/2026). Lançamentos anteriores a essa data continuam na planilha, mas não pontuam no app.
 
 O arquivo `contest-appsscript.html` (também atualizado neste pacote) é a versão que roda **dentro** do Apps Script, caso você queira manter as duas entradas.
+
+## Normalização de pontos
+Cada parcela, positiva ou negativa, usa o valor bruto da regra multiplicado por `4 / integrantes` do time. As quantidades originais permanecem na planilha. A soma é feita sem arredondamento por lançamento; a apresentação usa até duas casas decimais.
+
+A composição oficial é a lista `sdrs` de cada time em `index.html`. Para alterá-la, edite a lista com nomes únicos e não vazios e publique uma nova versão. O multiplicador é atualizado automaticamente e aplicado a todo o histórico da temporada. Adicionar uma linha temporária no formulário não altera a composição oficial.
+
+O endpoint e consumidores externos continuam recebendo quantidades brutas; devem aplicar a mesma regra quando apresentarem pontuação ajustada.

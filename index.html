@@ -288,6 +288,7 @@ footer{margin-top:44px;text-align:center;color:var(--tx2);font-size:12px}
 </header>
 <section>
 <div class="titulo-secao">📜 Regras de engajamento · como se pontua na guerra</div>
+<div class="lan-hint">Valores brutos das regras. Cada parcela é ajustada por 4 ÷ integrantes do time, sem arredondamento antes da soma.</div>
 <div class="regras-grid" id="regras"></div>
 </section>
 <section>
@@ -339,7 +340,7 @@ footer{margin-top:44px;text-align:center;color:var(--tx2);font-size:12px}
 <label>Corrida da eficiência (pessoas · +2)<span class="lan-metrica-op"><select id="lan-corrida-op" aria-label="Operação para Corrida da eficiência (pessoas · +2): somar ou retirar"><option value="add">+</option><option value="sub">−</option></select><input id="lan-corrida" type="number" min="0" step="1" inputmode="numeric" value="0"></span><span id="lan-corrida-tem" class="lan-metrica-tem"></span></label>
 <label>🚩 Meta do mês batida (pessoas · +2/dia)<span class="lan-metrica-op"><select id="lan-meta-op" aria-label="Operação para 🚩 Meta do mês batida (pessoas · +2/dia): somar ou retirar"><option value="add">+</option><option value="sub">−</option></select><input id="lan-meta" type="number" min="0" step="1" inputmode="numeric" value="0"></span><span id="lan-meta-tem" class="lan-metrica-tem"></span></label>
 </div>
-<div class="lan-pontos">Pontos estimados do dia após salvar: <b id="lan-pts">0</b></div>
+<div class="lan-pontos">Pontos ajustados estimados do dia após salvar: <b id="lan-pts">0</b></div>
 <div class="lan-actions">
 <button class="btn" id="lan-send" type="button">🚀 Lançar no contest</button>
 <button class="btn sec" id="lan-copy" type="button">📋 Copiar resumo</button>
@@ -401,11 +402,25 @@ window.CONTEST = {
 <script>
 const C = window.CONTEST;
 const $ = id => document.getElementById(id);
-const fmt = n => (n > 0 ? '+' : '') + n;
+// As quantidades na planilha permanecem brutas. Cada parcela usa a mesma razão
+// exata 4/integrantes; soma-se o numerador inteiro antes de exibir decimais.
+const PESOS = Object.freeze({opps:1, atrasos:-5, faltas:-10, grid:2, forecast:2, oppsPlan:3, corrida:2, meta:2, menos3:-1});
+const BASE_INTEGRANTES = 4;
+const numeroFmt = n => new Intl.NumberFormat('pt-BR', {maximumFractionDigits:2}).format(Object.is(n, -0) ? 0 : n);
+const fmt = n => (n > 0 ? '+' : '') + numeroFmt(n);
+function integrantes(tid){
+  const time = C.times.find(t => t.id === tid);
+  if (!time || !Array.isArray(time.sdrs) || !time.sdrs.length || new Set(time.sdrs.map(n => String(n).trim().toLowerCase())).size !== time.sdrs.length || time.sdrs.some(n => !String(n).trim())) throw new Error('Composição inválida para ' + tid);
+  return time.sdrs.length;
+}
 function tDoDia(dia, tid){ return (dia.porTime && dia.porTime[tid]) || { opps: 0, atrasos: 0, faltas: 0, grid: 0, forecast: 0, oppsPlan: 0, corrida: 0, meta: 0, menos3: 0 }; }
-function ptsBase(t){ return (t.opps||0) - 5*(t.atrasos||0) - 10*(t.faltas||0) + 2*(t.grid||0) + 2*(t.forecast||0) + 3*(t.oppsPlan||0) + 2*(t.corrida||0) + 2*(t.meta||0) - 1*(t.menos3||0); }
-function totalDia(dia, tid){ return ptsBase(tDoDia(dia, tid)); }
-function totalGeral(tid){ return (C.dias||[]).reduce((s, d) => s + totalDia(d, tid), 0); }
+function parcelaNumerador(t, campo){ return (Number(t[campo]) || 0) * PESOS[campo] * BASE_INTEGRANTES; }
+function pontosNumerador(t){ return Object.keys(PESOS).reduce((s, campo) => s + parcelaNumerador(t, campo), 0); }
+function parcela(t, campo, tid){ return parcelaNumerador(t, campo) / integrantes(tid); }
+function ptsBase(t){ return pontosNumerador(t) / BASE_INTEGRANTES; }
+function totalDia(dia, tid){ return pontosNumerador(tDoDia(dia, tid)) / integrantes(tid); }
+function totalNumerador(tid){ return (C.dias||[]).reduce((s, d) => s + pontosNumerador(tDoDia(d, tid)), 0); }
+function totalGeral(tid){ return totalNumerador(tid) / integrantes(tid); }
 function soma(tid, campo){ return (C.dias||[]).reduce((s, d) => s + ((tDoDia(d, tid))[campo] || 0), 0); }
 function defcon(diff){
 if (diff <= 0)  return ['DEFCON 5', 'Trégua frágil', '#46ff8e'];
@@ -440,7 +455,7 @@ ${t.uniforme ? `<div class="quepe" style="${t.uniforme.quepe || 'top:-2%;width:5
 <div class="pill bombardeado-badge">🔥 BOMBARDEADO</div>
 <div class="time-nome" style="color:${t.cor}">${t.nome}</div>
 <div class="cap">Capitão-General ${t.capitao}</div>
-<div class="pts">${pts}</div><div class="pts-label">pontos acumulados</div>
+<div class="pts">${numeroFmt(pts)}</div><div class="pts-label">pontos acumulados ajustados</div>
 <div class="mini-stats">
 <div><b>${soma(t.id,'opps')}</b><span>OPPs</span></div>
 <div><b>${soma(t.id,'grid')}</b><span>no GRID</span></div>
@@ -449,15 +464,15 @@ ${t.uniforme ? `<div class="quepe" style="${t.uniforme.quepe || 'top:-2%;width:5
 </div>
 ${dia ? `<div class="hoje">
 <div class="hoje-head"><span>Relatório de hoje · ${dia.label || dia.data}</span><b style="color:${t.cor}">${fmt(pDia)} pts</b></div>
-<div class="hoje-linha"><span>OPPs</span><b>${d.opps||0} (+${d.opps||0})</b></div>
-<div class="hoje-linha"><span>Menos de 3 OPPs</span><b>${d.menos3||0} (−${(d.menos3||0)*1})</b></div>
-<div class="hoje-linha"><span>Atrasos</span><b>${d.atrasos||0} (−${(d.atrasos||0)*5})</b></div>
-<div class="hoje-linha"><span>Faltas</span><b>${d.faltas||0} (−${(d.faltas||0)*10})</b></div>
-<div class="hoje-linha"><span>Dentro do GRID</span><b>${d.grid||0} (+${(d.grid||0)*2})</b></div>
-<div class="hoje-linha"><span>Forecast na plataforma</span><b>${d.forecast||0} (+${(d.forecast||0)*2})</b></div>
-<div class="hoje-linha"><span>OPPs plan</span><b>${d.oppsPlan||0} (+${(d.oppsPlan||0)*3})</b></div>
-<div class="hoje-linha"><span>Corrida da eficiência</span><b>${d.corrida||0} (+${(d.corrida||0)*2})</b></div>
-<div class="hoje-linha"><span>🚩 Meta do mês batida</span><b>${d.meta||0} (+${(d.meta||0)*2}/dia)</b></div>
+<div class="hoje-linha"><span>OPPs</span><b>${d.opps||0} (${fmt(parcela(d,'opps',t.id))})</b></div>
+<div class="hoje-linha"><span>Menos de 3 OPPs</span><b>${d.menos3||0} (${fmt(parcela(d,'menos3',t.id))})</b></div>
+<div class="hoje-linha"><span>Atrasos</span><b>${d.atrasos||0} (${fmt(parcela(d,'atrasos',t.id))})</b></div>
+<div class="hoje-linha"><span>Faltas</span><b>${d.faltas||0} (${fmt(parcela(d,'faltas',t.id))})</b></div>
+<div class="hoje-linha"><span>Dentro do GRID</span><b>${d.grid||0} (${fmt(parcela(d,'grid',t.id))})</b></div>
+<div class="hoje-linha"><span>Forecast na plataforma</span><b>${d.forecast||0} (${fmt(parcela(d,'forecast',t.id))})</b></div>
+<div class="hoje-linha"><span>OPPs plan</span><b>${d.oppsPlan||0} (${fmt(parcela(d,'oppsPlan',t.id))})</b></div>
+<div class="hoje-linha"><span>Corrida da eficiência</span><b>${d.corrida||0} (${fmt(parcela(d,'corrida',t.id))})</b></div>
+<div class="hoje-linha"><span>🚩 Meta do mês batida</span><b>${d.meta||0} (${fmt(parcela(d,'meta',t.id))}/dia)</b></div>
 </div>` : '<div class="hoje-vazio">Nenhum combate registrado. A guerra começa em 25/11.</div>'}
 </div>` + BOMBA_SVG;
 }
@@ -523,7 +538,7 @@ const cam = $('camada-frente'); if (!cam) return;
 const t = C.times[timeIdx];
 const f = document.createElement('div'); f.className = 'delta-flut'; f.style.color = t.cor;
 f.style[timeIdx === 0 ? 'left' : 'right'] = '10%'; f.style.top = '24%';
-f.textContent = (dlt > 0 ? '▲ +' : '▼ ') + dlt + ' OPPs';
+f.textContent = (dlt > 0 ? '▲ ' : '▼ ') + fmt(dlt) + ' pts';
 cam.appendChild(f);
 setTimeout(function(){ f.remove(); }, 1700);
 }
@@ -537,9 +552,10 @@ const [t1, t2] = C.times;
 const a = totalGeral(t1.id), b = totalGeral(t2.id);
 const dias = C.dias || [];
 const nDias = dias.length;
-const empate = a === b;
-const lider = empate ? null : (a > b ? t1 : t2);
-const perdedor = empate ? null : (a > b ? t2 : t1);
+const comparacao = totalNumerador(t1.id) * integrantes(t2.id) - totalNumerador(t2.id) * integrantes(t1.id);
+const empate = comparacao === 0;
+const lider = empate ? null : (comparacao > 0 ? t1 : t2);
+const perdedor = empate ? null : (comparacao > 0 ? t2 : t1);
 const diff = Math.abs(a - b);
 $('lado-esq').innerHTML = ladoHTML(t1, a, lider === t1);
 $('lado-dir').innerHTML = ladoHTML(t2, b, lider === t2);
@@ -576,7 +592,7 @@ else if (dI > dM){ dir = 'e2d'; ganho = dI; alvoId = 'lado-esq'; quem = 1; }
 if (dir && ganho !== 0){
 const qtd = Math.max(1, Math.min(3, Math.round(Math.abs(ganho) / 3)));
 flutuarFrente(quem, ganho);
-teleLog(ganho > 0 ? 'LANÇAMENTO: ' + C.times[quem].nome.toUpperCase() + ' · MÍSSIL EM ROTA (' + qtd + ')' : 'CORREÇÃO REGISTRADA · ' + C.times[quem].nome.toUpperCase() + ' ' + ganho + ' PTS');
+teleLog(ganho > 0 ? 'LANÇAMENTO: ' + C.times[quem].nome.toUpperCase() + ' · MÍSSIL EM ROTA (' + qtd + ')' : 'CORREÇÃO REGISTRADA · ' + C.times[quem].nome.toUpperCase() + ' ' + fmt(ganho) + ' PTS');
 if (ganho > 0 && !REDUZ) voarFrente(dir, qtd, alvoId);
 }
 }
@@ -591,15 +607,15 @@ if (dias.length < 2){ $('chart').innerHTML = '<div class="vazio">A cronologia da
 const W = Math.max(300, Math.min(680, Math.round($('chart').clientWidth || 680))), H = W < 480 ? 240 : 270, pl = 46, pr = 20, pt = 22, pb = 36;
 const sG = [], sO = [];
 let a1 = 0, a2 = 0;
-dias.forEach(d => { a1 += totalDia(d, C.times[0].id); a2 += totalDia(d, C.times[1].id); sG.push(a1); sO.push(a2); });
-const max = Math.max(...sG, ...sO, 10);
+dias.forEach(d => { a1 += pontosNumerador(tDoDia(d, C.times[0].id)); a2 += pontosNumerador(tDoDia(d, C.times[1].id)); sG.push(a1 / integrantes(C.times[0].id)); sO.push(a2 / integrantes(C.times[1].id)); });
+const max = Math.max(...sG, ...sO, 10), min = Math.min(...sG, ...sO, 0);
 const X = i => pl + i * (W - pl - pr) / (dias.length - 1);
-const Y = v => pt + (1 - v / max) * (H - pt - pb);
+const Y = v => pt + (1 - (v - min) / (max - min)) * (H - pt - pb);
 const path = s => s.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
 let grid = '';
 for (let g = 0; g <= 4; g++){
-const v = max * g / 4, y = Y(v);
-grid += `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#2a2f3d" ${g ? 'stroke-dasharray="4 6"' : ''}/><text x="${pl-8}" y="${y+4}" fill="#98a2c9" font-size="10" text-anchor="end">${Math.round(v)}</text>`;
+const v = min + (max - min) * g / 4, y = Y(v);
+grid += `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#2a2f3d" ${g ? 'stroke-dasharray="4 6"' : ''}/><text x="${pl-8}" y="${y+4}" fill="#98a2c9" font-size="10" text-anchor="end">${numeroFmt(v)}</text>`;
 }
 const labels = dias.map((d, i) => `<text x="${X(i)}" y="${H-10}" fill="#98a2c9" font-size="10" text-anchor="middle">${d.label || d.data}</text>`).join('');
 const dots = (s, cor) => s.map((v, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3.5" fill="${cor}"/>`).join('');
@@ -610,8 +626,8 @@ ${grid}${labels}
 <path d="${path(sG)}" fill="none" stroke="${C.times[0].cor}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="${path(sO)}" fill="none" stroke="${C.times[1].cor}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 ${dots(sG, C.times[0].cor)}${dots(sO, C.times[1].cor)}
-${tag(X(sG.length-1), Y(lastG), C.times[0].cor, lastG)}
-${tag(X(sO.length-1), Y(lastO), C.times[1].cor, lastO)}
+${tag(X(sG.length-1), Y(lastG), C.times[0].cor, numeroFmt(lastG))}
+${tag(X(sO.length-1), Y(lastO), C.times[1].cor, numeroFmt(lastO))}
 </svg>
 <div class="legenda"><span><i style="background:${C.times[0].cor}"></i>${C.times[0].nome}</span><span><i style="background:${C.times[1].cor}"></i>${C.times[1].nome}</span><em>pontos acumulados por dia</em></div>`;
 }
@@ -744,7 +760,9 @@ lanSdrRows().forEach(x => { const n=x.nome.toLowerCase(); valores[n]=(valores[n]
 const n = lanValorMetrica;
 const total = Object.values(valores).reduce((a,b)=>a+b,0);
 const m3 = Object.values(valores).filter(x=>x>0 && x<3).length;
-$('lan-pts').textContent = total - 5*((+antigo.atrasos||0)+n('lan-atrasos')) - 10*((+antigo.faltas||0)+n('lan-faltas')) + 2*((+antigo.grid||0)+n('lan-grid')) + 2*((+antigo.forecast||0)+n('lan-forecast')) + 3*((+antigo.oppsPlan||0)+n('lan-oppsplan')) + 2*((+antigo.corrida||0)+n('lan-corrida')) + 2*((+antigo.meta||0)+n('lan-meta')) - m3;
+const previsto = { opps:total, menos3:m3 };
+LAN_METRICAS.forEach(m => { previsto[m.campo] = (Number(antigo[m.campo]) || 0) + n(m.id); });
+$('lan-pts').textContent = numeroFmt(pontosNumerador(previsto) / integrantes(time));
 lanRefreshTem();
 lanRefreshMetricas(antigo);
 }

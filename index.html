@@ -274,37 +274,47 @@ footer{margin-top:44px;text-align:center;color:var(--tx2);font-size:12px}
 .bomba,.boom{display:none !important}
 }
 
-/* Encerramento da temporada — preserva os dados e a frente de batalha. */
-.fim-banner{position:relative;overflow:hidden;margin:20px 0 8px;padding:22px 24px;border:1px solid #9d792d;border-radius:16px;background:linear-gradient(115deg,#201c14,#151b2a 58%,#1c1715);box-shadow:0 0 38px #e0a9391c;color:#f6e7bb}
-.fim-banner:before{content:"★ ★ ★";position:absolute;right:18px;top:12px;font-size:17px;letter-spacing:.3em;color:#ffd677;opacity:.65}
-.fim-kicker{font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#e8bf63}
-.fim-banner h2{font-size:clamp(24px,5vw,38px);line-height:1.08;margin:7px 0;color:#fff2cf;font-weight:950}
-.fim-banner p{margin:5px 0 13px;color:#d7cbb1;font-size:14px}
-.fim-banner button{border:1px solid #d4a64b;background:#2f2618;color:#ffe3a1;border-radius:9px;padding:10px 14px;min-height:44px;font-size:14px;font-weight:850;cursor:pointer}
+/* Operação Vitória — transmissão de encerramento da Guerra Fria. */
+.fim-banner{position:relative;overflow:hidden;margin:20px 0 8px;padding:22px 24px;border:1px solid #967343;border-left:5px solid #c64337;border-radius:4px;background:linear-gradient(90deg,#0b1119f7,#171514ed 72%,#251810d9),url('bunker-vitoria.png') center 48%/cover;box-shadow:0 10px 30px #0008;color:#e9dfc8}
+.fim-banner:after{content:"ARQUIVO // FINAL";position:absolute;right:18px;top:14px;color:#ba6258;font:700 10px/1 monospace;letter-spacing:.18em}
+.fim-kicker{font:700 11px/1.5 monospace;letter-spacing:.2em;text-transform:uppercase;color:#dcaa71}
+.fim-banner h2{max-width:85%;font:900 clamp(24px,5vw,37px)/1.05 Impact,'Arial Narrow',sans-serif;letter-spacing:.055em;text-transform:uppercase;margin:7px 0;color:#f0ead7}
+.fim-banner p{margin:6px 0 14px;color:#c3c2b6;font:12px/1.5 monospace}
+.fim-banner button{border:1px solid #c28e55;background:#1a1915;color:#f5d19b;border-radius:2px;padding:10px 14px;min-height:44px;font:700 12px monospace;letter-spacing:.06em;cursor:pointer}
 .fim-overlay[hidden],.fim-banner[hidden]{display:none!important}
-.fim-overlay{position:fixed;z-index:9999;inset:0;display:grid;place-items:center;padding:16px;overflow:auto;background:radial-gradient(circle at 50% 35%,#302c28ed,#070a13f5 72%);backdrop-filter:blur(12px)}
-.fim-dialog{position:relative;isolation:isolate;overflow:hidden;width:min(760px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;text-align:center;border:1px solid #d0a34c;border-radius:22px;padding:26px 22px 22px;background:radial-gradient(ellipse at 50% 4%,#5c4a2699 0%,transparent 48%),linear-gradient(155deg,#20283a,#0e1320 54%,#211c18);box-shadow:0 0 0 1px #ffffff10,0 24px 90px #000c,0 0 70px #e4af4236;animation:fim-entrada .8s cubic-bezier(.16,1,.3,1) both}
-.fim-dialog>*:not(.fim-particulas){position:relative;z-index:1}
-.fim-close{position:absolute!important;z-index:3!important;top:12px;right:12px;border:1px solid #ffffff50;color:#f7e7c2;background:#101725cc;border-radius:50%;width:40px;height:40px;font-size:23px;cursor:pointer}
-.fim-rotulo{display:block;margin:4px auto;color:#e8c26f;font-size:10px;font-weight:900;letter-spacing:.25em;text-transform:uppercase}
-.fim-medalha{display:grid;place-items:center;margin:9px auto 3px;width:112px;height:112px;border-radius:50%;border:3px solid #f5d47e;background:radial-gradient(circle at 38% 28%,#fff4bb,#e1a634 36%,#75500f 76%);box-shadow:0 0 0 7px #d5a34738,0 0 60px #ffd36670,inset 0 0 0 5px #fff3bc3b;font-size:58px;animation:fim-gloria 1.6s .3s both}
-.fim-vitoria{margin:14px 0 3px;font-size:clamp(33px,8vw,66px);line-height:1;font-weight:1000;letter-spacing:.035em;color:#fff1c3;text-shadow:0 0 26px #e2aa5b80;animation:fim-titulo .8s .35s both}
-.fim-campeao{margin:8px 0 5px;color:var(--vencedor);font-size:clamp(26px,6vw,46px);line-height:1;font-weight:950;text-transform:uppercase;text-shadow:0 0 30px color-mix(in srgb,var(--vencedor),transparent 35%);animation:fim-titulo .8s .55s both}
-.fim-sub{margin:8px auto 16px;color:#d7dae2;font-size:14px;line-height:1.5;max-width:510px}
-.fim-placar{display:flex;justify-content:center;align-items:center;gap:13px;flex-wrap:wrap;margin:12px auto 18px;font-variant-numeric:tabular-nums}
-.fim-pontos{min-width:130px;display:flex;flex-direction:column;gap:3px;padding:10px 16px;border:1px solid #ffffff26;border-radius:12px;background:#070d19a8}
-.fim-pontos strong{font-size:28px;color:#fff3d4;line-height:1}.fim-pontos span{font-size:11px;color:#c6cbd7;font-weight:800}
-.fim-vs{font-size:12px;letter-spacing:.12em;color:#b6a87c;font-weight:900}
-.fim-provocacao{padding:13px 15px;border:1px solid #e8a35b66;border-radius:13px;background:#4e241b55;color:#f2d4bc;font-size:13px;line-height:1.5}
-.fim-provocacao b{color:#ffd080}.fim-dialog .fim-botao{margin-top:16px;min-height:44px;padding:10px 18px;border:1px solid #d8b45a;border-radius:10px;background:linear-gradient(135deg,#f4d781,#b47a29);color:#181309;font-size:14px;font-weight:900;cursor:pointer}
-.fim-particulas{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.fim-particulas i{position:absolute;top:-12%;left:var(--x);width:var(--w);height:var(--h);background:var(--c);opacity:0;transform:rotate(0);animation:fim-confete var(--d) var(--delay) ease-in forwards}
-@keyframes fim-entrada{from{opacity:0;transform:translateY(35px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes fim-gloria{0%{opacity:0;transform:scale(.3) rotate(-40deg)}65%{opacity:1;transform:scale(1.16) rotate(8deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
-@keyframes fim-titulo{from{opacity:0;transform:translateY(18px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes fim-confete{0%{opacity:1;transform:translateY(0) rotate(0)}90%{opacity:.9}100%{opacity:0;transform:translateY(115vh) rotate(720deg)}}
-@media(max-width:480px){.fim-dialog{padding:20px 14px}.fim-medalha{width:82px;height:82px;font-size:42px}.fim-banner{padding:19px 16px}.fim-banner:before{font-size:12px}.fim-pontos{min-width:100px;padding:9px}.fim-pontos strong{font-size:23px}}
-@media(prefers-reduced-motion:reduce){.fim-dialog,.fim-medalha,.fim-vitoria,.fim-campeao,.fim-particulas i{animation:none!important}.fim-particulas{display:none}}
+.fim-overlay{position:fixed;z-index:9999;inset:0;display:grid;place-items:center;padding:14px;overflow:auto;background:#020406ed;backdrop-filter:blur(8px)}
+.fim-dialog{position:relative;isolation:isolate;overflow-x:hidden;overflow-y:auto;width:min(960px,100%);max-height:calc(100dvh - 28px);text-align:center;border:1px solid #8e7760;border-radius:2px;padding:24px clamp(16px,4vw,44px) 22px;background:linear-gradient(180deg,#070c11b0 0%,#0b1016a8 30%,#100c0bc9 68%,#080b0fe8 100%),url('bunker-vitoria.png') center/cover;box-shadow:0 0 0 4px #090c10,0 0 0 5px #605646,0 22px 110px #000;animation:fim-entrada .6s both}
+.fim-dialog:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0005 0 1px,transparent 1px 4px),radial-gradient(ellipse at center,transparent 35%,#000b 100%);opacity:.7}
+.fim-dialog>*:not(.fim-cenario){position:relative;z-index:1}
+.fim-close{position:absolute!important;z-index:5!important;top:9px;right:9px;border:1px solid #ab9582;color:#eee8d7;background:#070b0ddf;border-radius:0;width:38px;height:38px;font:24px/1 sans-serif;cursor:pointer}
+.fim-cenario{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.fim-impacto{position:absolute;inset:-20%;background:radial-gradient(ellipse at 50% 38%,#fff5d3 0%,#ffb23b 9%,#f05525 22%,transparent 48%);opacity:0;animation:fim-explosao 1.6s .15s ease-out both}
+.fim-onda{position:absolute;left:50%;top:37%;width:80px;height:80px;border:2px solid #ffbd70;border-radius:50%;opacity:0;transform:translate(-50%,-50%);animation:fim-onda 1.5s .45s ease-out both}
+.fim-missil{position:absolute;left:-8%;top:9%;width:100px;height:3px;opacity:0;background:linear-gradient(90deg,transparent,#ff6632 65%,#fff8d3);box-shadow:0 0 14px #ffb83e;transform:rotate(24deg);animation:fim-ataque 1.15s .05s ease-in both}
+.fim-faisca{position:absolute;bottom:-12px;left:var(--x);width:var(--w);height:var(--w);border-radius:50%;background:#ffb45e;opacity:0;box-shadow:0 0 8px #ef5e24;animation:fim-brasa var(--d) var(--delay) ease-out both}
+.fim-comando{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 38px 18px 0;border-bottom:1px solid #b8a68a70;padding-bottom:9px;text-align:left;color:#b8b4a7;font:700 9px/1.4 monospace;letter-spacing:.16em;text-transform:uppercase}
+.fim-comando b{color:#e76f58}.fim-luz{display:inline-block;width:7px;height:7px;background:#e55a48;box-shadow:0 0 9px #e55a48;margin-right:7px;animation:fim-pulso 1.1s 4}
+.fim-rotulo{display:inline-block;margin:0 auto 8px;padding:5px 10px;border:1px solid #ae5948;color:#ffc6a1;background:#32140eb3;font:700 10px/1.3 monospace;letter-spacing:.19em;text-transform:uppercase;animation:fim-aparecer .65s .6s both}
+.fim-vitoria{margin:4px 0 2px;color:#f4ebd6;font:900 clamp(46px,8vw,85px)/.92 Impact,'Arial Narrow',sans-serif;letter-spacing:.035em;text-transform:uppercase;text-shadow:0 3px 0 #694637,0 0 30px #f9883e73;animation:fim-carimbo .6s 1.05s both}
+.fim-campeao{margin:9px 0 5px;color:#d7bc82;font:900 clamp(27px,5vw,48px)/1 Impact,'Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 2px 12px #000;animation:fim-aparecer .65s 1.45s both}
+.fim-sub{max-width:640px;margin:9px auto 12px;color:#dfdacd;font:13px/1.5 Georgia,serif;animation:fim-aparecer .65s 1.6s both}
+.fim-placar{display:flex;justify-content:center;align-items:stretch;gap:0;margin:13px auto 14px;max-width:550px;border-top:1px solid #d4bb8d80;border-bottom:1px solid #d4bb8d80;background:#080c10bb;font-variant-numeric:tabular-nums;animation:fim-aparecer .6s 1.8s both}
+.fim-pontos{flex:1;display:flex;flex-direction:column;gap:3px;justify-content:center;min-width:0;padding:9px 8px}.fim-pontos strong{font:900 clamp(28px,5vw,42px)/1 Impact,'Arial Narrow',sans-serif;color:#f3e4c3}.fim-pontos span{font:700 10px/1.3 monospace;letter-spacing:.05em;color:#d1cbbd;text-transform:uppercase}.fim-pontos.derrota strong{color:#e27e69}.fim-pontos.derrota span{color:#dfb1a0}
+.fim-vs{display:grid;place-items:center;color:#ac9380;padding:0 9px;font:700 10px monospace;letter-spacing:.08em}
+.fim-provocacao{position:relative;max-width:700px;margin:auto;padding:13px 16px 12px;border:1px solid #a9684e;background:linear-gradient(100deg,#301511e8,#151211e9);text-align:left;color:#eee0d3;font:13px/1.48 Georgia,serif;animation:fim-aparecer .65s 2.2s both}
+.fim-provocacao:before{content:"CAPITULOU";position:absolute;right:12px;top:10px;transform:rotate(8deg);border:2px solid #cc6656;color:#d47868;padding:3px 5px;font:900 10px Impact,sans-serif;letter-spacing:.08em;opacity:.9}
+.fim-provocacao b{display:block;max-width:75%;margin-bottom:6px;color:#f2b8a0;font:700 10px/1.3 monospace;letter-spacing:.13em}.fim-provocacao p{margin:3px 0}.fim-provocacao strong{color:#fff1d8}.fim-provocacao .fim-ordem{margin-top:7px;color:#bdb7a7;font:10px/1.5 monospace;text-transform:uppercase;letter-spacing:.03em}
+.fim-dialog .fim-botao{margin-top:14px;min-height:44px;padding:10px 18px;border:1px solid #b99364;border-radius:0;background:#b98754;color:#100d0a;font:900 11px monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;animation:fim-aparecer .5s 2.5s both}
+@keyframes fim-entrada{from{opacity:0;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
+@keyframes fim-ataque{0%{left:-12%;top:5%;opacity:0}10%{opacity:1}85%{opacity:1}100%{left:50%;top:37%;opacity:0}}
+@keyframes fim-explosao{0%,45%{opacity:0}52%{opacity:.92}70%{opacity:.24}100%{opacity:0}}
+@keyframes fim-onda{0%,42%{opacity:0;transform:translate(-50%,-50%) scale(.1)}52%{opacity:.7}100%{opacity:0;transform:translate(-50%,-50%) scale(15)}}
+@keyframes fim-brasa{0%{opacity:0;transform:translateY(0)}15%{opacity:.8}100%{opacity:0;transform:translateY(-450px) translateX(40px)}}
+@keyframes fim-carimbo{0%{opacity:0;transform:scale(1.8);filter:blur(5px)}65%{opacity:1;transform:scale(.98);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+@keyframes fim-aparecer{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fim-pulso{50%{opacity:.25}}
+@media(max-width:520px){.fim-overlay{padding:8px}.fim-dialog{max-height:calc(100dvh - 16px);padding:18px 14px}.fim-banner{padding:18px 15px}.fim-banner:after{font-size:8px}.fim-comando{font-size:8px;margin-bottom:12px}.fim-rotulo{font-size:9px}.fim-vitoria{font-size:clamp(41px,10vw,58px)}.fim-campeao{font-size:clamp(25px,7vw,38px)}.fim-sub{font-size:12px}.fim-provocacao{font-size:12px}.fim-placar{margin:9px auto}.fim-dialog .fim-botao{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.fim-dialog,.fim-vitoria,.fim-campeao,.fim-rotulo,.fim-sub,.fim-placar,.fim-provocacao,.fim-dialog .fim-botao,.fim-luz{animation:none!important}.fim-cenario{display:none}}
 </style>
 </head>
 <body>
@@ -647,8 +657,7 @@ function fimResultado(){
  return cmp > 0 ? {empate:false, vencedor:a, perdedor:b, pv:an/integrantes(a.id), pp:bn/integrantes(b.id)} : {empate:false, vencedor:b, perdedor:a, pv:bn/integrantes(b.id), pp:an/integrantes(a.id)};
 }
 function fimConfete(){
- const colors = ['#f7d775','#f6f0d8','#db9f33','#4f7bff','#eeb18d'];
- return Array.from({length:44},(_,i) => '<i style="--x:'+((i*47+13)%100)+'%;--w:'+(4+i%6)+'px;--h:'+(7+i%9)+'px;--d:'+(3.6+(i%7)*.35)+'s;--delay:'+((i%13)*.12)+'s;--c:'+colors[i%colors.length]+'"></i>').join('');
+ return '<span class="fim-missil"></span><span class="fim-impacto"></span><span class="fim-onda"></span>'+Array.from({length:18},(_,i) => '<i class="fim-faisca" style="--x:'+((i*47+13)%100)+'%;--w:'+(2+i%4)+'px;--d:'+(3+(i%5)*.4)+'s;--delay:'+(1+(i%8)*.16)+'s"></i>').join('');
 }
 function fimFechar(){
  const overlay = $('fim-overlay'); if (overlay.hidden) return;
@@ -659,11 +668,12 @@ function fimAbrir(){
  if (!fimDados) return;
  const d=fimDados, dialog=$('fim-dialog'), overlay=$('fim-overlay');
  if (overlay.hidden) { fimFocoAnterior=document.activeElement; fimOverflowAnterior=document.body.style.overflow; }
+ const cabecalho='<div class="fim-comando"><span><i class="fim-luz"></i>TRANSMISSÃO PRIORITÁRIA // BUNKER CENTRAL</span><b>FIM DAS HOSTILIDADES</b></div>';
+ const provocacao=d.perdedor && d.perdedor.id==='implacaveis' ? 'Chamaram-se Implacáveis. O alto comando agora os conhece como Os Inexplicáveis.' : 'Prometeram conquistar o front. Acabaram assinando a rendição.';
  const conteudo = d.empate
- ? '<span class="fim-rotulo">FIM DE TEMPORADA · PLACAR AJUSTADO</span><div class="fim-medalha" aria-hidden="true">🤝</div><h2 class="fim-vitoria" id="fim-dialog-titulo">EMPATE HISTÓRICO</h2><div class="fim-sub">Ninguém soltou a linha de frente. Honra às duas tropas!</div><div class="fim-placar"><div class="fim-pontos"><strong>'+numeroFmt(d.pa)+'</strong><span>'+d.a.nome+'</span></div><b class="fim-vs">VS</b><div class="fim-pontos"><strong>'+numeroFmt(d.pb)+'</strong><span>'+d.b.nome+'</span></div></div>'
- : '<span class="fim-rotulo">FIM DE TEMPORADA · PLACAR AJUSTADO</span><div class="fim-medalha" aria-hidden="true">🏆</div><h2 class="fim-vitoria" id="fim-dialog-titulo">VITÓRIA!</h2><div class="fim-campeao">'+d.vencedor.nome+'</div><div class="fim-sub">A missão foi cumprida. Hoje, a glória pertence a vocês.<br>General '+d.vencedor.capitao+', sua tropa escreveu história!</div><div class="fim-placar"><div class="fim-pontos"><strong>'+numeroFmt(d.pv)+'</strong><span>🏆 '+d.vencedor.nome+'</span></div><b class="fim-vs">VS</b><div class="fim-pontos"><strong>'+numeroFmt(d.pp)+'</strong><span>'+d.perdedor.nome+'</span></div></div><div class="fim-provocacao"><b>📜 CONVOCAÇÃO AO TRATADO DE RENDIÇÃO</b><br>'+d.perdedor.nome+', a churrasqueira aguarda seus serviços e a lendária camiseta da humilhação já está sendo passada. A revanche começa na próxima temporada. 😏</div>';
- dialog.style.setProperty('--vencedor', d.empate ? '#f5d47e' : d.vencedor.cor);
- dialog.innerHTML='<div class="fim-particulas" aria-hidden="true">'+fimConfete()+'</div><button type="button" class="fim-close" aria-label="Fechar celebração">×</button>'+conteudo+'<button type="button" class="fim-botao">Continuar para o placar</button>';
+ ? cabecalho+'<span class="fim-rotulo">COMUNICADO DO ALTO COMANDO</span><h2 class="fim-vitoria" id="fim-dialog-titulo">CESSAR-FOGO</h2><div class="fim-campeao">EMPATE NA LINHA DE FRENTE</div><div class="fim-sub">Nenhuma bandeira foi arriada. As duas forças encerram a campanha em igualdade.</div><div class="fim-placar"><div class="fim-pontos"><strong>'+numeroFmt(d.pa)+'</strong><span>'+d.a.nome+'</span></div><b class="fim-vs">VS</b><div class="fim-pontos"><strong>'+numeroFmt(d.pb)+'</strong><span>'+d.b.nome+'</span></div></div>'
+ : cabecalho+'<span class="fim-rotulo">O FRONT CAIU // TRANSMISSÃO OFICIAL</span><h2 class="fim-vitoria" id="fim-dialog-titulo">VITÓRIA TOTAL</h2><div class="fim-campeao">'+d.vencedor.nome+'</div><div class="fim-sub">A bandeira do General '+d.vencedor.capitao+' domina o território. A guerra terminou — e o placar não aceita negociação.</div><div class="fim-placar"><div class="fim-pontos"><strong>'+numeroFmt(d.pv)+'</strong><span>'+d.vencedor.nome+' // VENCEDOR</span></div><b class="fim-vs">VS</b><div class="fim-pontos derrota"><strong>'+numeroFmt(d.pp)+'</strong><span>'+d.perdedor.nome+' // RENDIDO</span></div></div><div class="fim-provocacao"><b>ORDEM DE RENDIÇÃO // '+d.perdedor.nome.toUpperCase()+'</b><p><strong>'+provocacao+'</strong></p><p>O front caiu, o rádio silenciou e a diferença de <strong>'+numeroFmt(d.pv-d.pp)+' pontos</strong> ficou registrada nos arquivos da guerra. Não foi propaganda: foi derrota. A próxima ofensiva será contra a churrasqueira — desta vez, de avental.</p><p class="fim-ordem">Protocolo dos rendidos: pagar e servir o churrasco · servir Red Bull, água e café no mês seguinte · vestir a Camiseta da Humilhação · pedir permissão para levantar da mesa.</p></div>';
+ dialog.innerHTML='<div class="fim-cenario" aria-hidden="true">'+fimConfete()+'</div><button type="button" class="fim-close" aria-label="Fechar transmissão">×</button>'+conteudo+'<button type="button" class="fim-botao">ENCERRAR TRANSMISSÃO // VER PLACAR</button>';
  overlay.hidden=false; document.body.style.overflow='hidden';
  dialog.querySelector('.fim-close').addEventListener('click',fimFechar);
  dialog.querySelector('.fim-botao').addEventListener('click',fimFechar);
@@ -673,10 +683,10 @@ function renderFim(){
  const banner=$('fim-banner'); fimDados=fimResultado();
  if (!fimDados){banner.hidden=true;fimFechar();return;}
  const d=fimDados;
- banner.innerHTML=d.empate ? '<div class="fim-kicker">⚔️ Resultado oficial · pontos ajustados</div><h2>Empate histórico!</h2><p>'+d.a.nome+' '+numeroFmt(d.pa)+' × '+numeroFmt(d.pb)+' '+d.b.nome+'</p><button type="button" id="fim-replay">▶ Rever cerimônia</button>' : '<div class="fim-kicker">🏆 Resultado oficial · pontos ajustados</div><h2>'+d.vencedor.nome+' conquistou a vitória!</h2><p>'+numeroFmt(d.pv)+' × '+numeroFmt(d.pp)+' · '+d.perdedor.nome+', confiram o tratado de rendição. 😏</p><button type="button" id="fim-replay">▶ Rever cerimônia</button>';
+ banner.innerHTML=d.empate ? '<div class="fim-kicker">⚔️ Resultado oficial · pontos ajustados</div><h2>Empate histórico!</h2><p>'+d.a.nome+' '+numeroFmt(d.pa)+' × '+numeroFmt(d.pb)+' '+d.b.nome+'</p><button type="button" id="fim-replay">▶ Rever cerimônia</button>' : '<div class="fim-kicker">▣ ARQUIVO DESCLASSIFICADO // PLACAR AJUSTADO</div><h2>VITÓRIA TOTAL // '+d.vencedor.nome+'</h2><p>'+numeroFmt(d.pv)+' × '+numeroFmt(d.pp)+' · RENDIÇÃO DE '+d.perdedor.nome+'.</p><button type="button" id="fim-replay">▶ REVER TRANSMISSÃO DE GUERRA</button>';
  banner.hidden=false; $('fim-replay').addEventListener('click',fimAbrir);
  if (!$('fim-overlay').hidden) { fimAbrir(); return; }
- try { if (!sessionStorage.getItem('contestCerimoniaV1')) { sessionStorage.setItem('contestCerimoniaV1','1'); fimAbrir(); } }
+ try { if (!sessionStorage.getItem('contestCerimoniaV2')) { sessionStorage.setItem('contestCerimoniaV2','1'); fimAbrir(); } }
  catch(e){ if (!renderFim.jaMostrou) { renderFim.jaMostrou=true; fimAbrir(); } }
 }
 document.addEventListener('keydown', e => {

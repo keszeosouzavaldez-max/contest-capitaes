@@ -366,6 +366,25 @@ header .sub{color:#c4bbaa}header .sky{display:none}
 .chart-box,.lan-card,.regra,.sdr-card,.conq-card{box-shadow:0 8px 26px #0005}
 @media(max-width:720px){body{background-attachment:scroll;background-size:auto 1100px}.arena{gap:14px}.general-frame{padding:24px 12px 15px}.foto-frame{width:146px;margin-top:24px}.pos-queimado,.pos-trincas{height:134px}.pos-orbita-base{width:186px;height:186px;top:-22px}.pos-frente{padding:11px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.pos-frente strong{margin:0}.pos-frente span{display:inline}.pos-frente .pos-diferenca{margin:0}.pos-bandeira{right:-49px}}
 @media(prefers-reduced-motion:reduce){.pos-cinzas,.pos-cinzas i{display:none!important}.pos-orbita,.pos-canhao,.pos-pano,.fumaca,.spark{animation:none!important}}
+
+/* Dossiês diários — documento de guerra; conteúdo decorativo, não é controle de acesso. */
+.rel-abrir{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;margin:11px auto 0;padding:9px 12px;border:1px solid #9d8258;border-radius:2px;background:#262016;color:#f0d9a8;cursor:pointer;font:700 10px/1.25 monospace;letter-spacing:.08em;text-transform:uppercase}
+.rel-abrir:hover,.rel-abrir:focus-visible{background:#56462d;color:#fff;border-color:#e5bf76;outline:2px solid #e5bf76;outline-offset:2px}
+.rel-overlay[hidden]{display:none!important}.rel-overlay{position:fixed;inset:0;z-index:10020;display:grid;place-items:center;padding:20px;background:#030507eF;backdrop-filter:blur(8px)}
+.rel-folha{position:relative;isolation:isolate;width:min(890px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:#e9e0ca;color:#252118;border:1px solid #927d5c;box-shadow:0 0 0 5px #16130f,0 0 0 6px #89785a,0 24px 90px #000;padding:clamp(24px,5vw,48px);font-family:Georgia,'Times New Roman',serif;scrollbar-color:#8e806a #e9e0ca}
+.rel-folha:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.28;background:repeating-linear-gradient(0deg,transparent 0 3px,#755b3e10 4px),radial-gradient(ellipse at 4% 3%,#a983503e,transparent 25%),radial-gradient(ellipse at 95% 96%,#8a623d37,transparent 25%)}
+.rel-fechar{position:sticky;z-index:2;float:right;top:0;width:42px;height:42px;border:1px solid #786c59;background:#efe9d9;color:#332b20;font:26px/1 sans-serif;cursor:pointer}.rel-fechar:focus-visible{outline:3px solid #8d3128;outline-offset:2px}
+.rel-folha header.rel-cabecalho{position:relative;margin:0;padding:3px 46px 16px 0;text-align:left;background:none;border:0;border-bottom:3px double #685b48;box-shadow:none;overflow:visible}.rel-classificacao{display:inline-block;color:#9c302a;border:2px solid #9c302a;padding:4px 7px;font:900 10px/1 monospace;letter-spacing:.16em;transform:rotate(-2deg)}
+.rel-codigo{display:block;color:#6e6250;font:700 10px/1.5 monospace;letter-spacing:.14em;margin:13px 0 6px;text-transform:uppercase}
+.rel-titulo{color:#211c16;font:900 clamp(28px,5vw,43px)/1 Impact,'Arial Narrow',sans-serif;letter-spacing:.055em;text-transform:uppercase;margin:0 0 8px}.rel-sub{color:#675c4e;font:12px/1.5 monospace;text-transform:uppercase;letter-spacing:.04em}
+.rel-resumo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-bottom:1px solid #9c8c70;margin-top:18px;background:#d8ccb18a}
+.rel-kpi{padding:12px;border-right:1px solid #b5a78b}.rel-kpi:last-child{border-right:0}.rel-kpi span{display:block;color:#6b5d4c;font:700 9px/1.35 monospace;text-transform:uppercase;letter-spacing:.08em}.rel-kpi strong{display:block;margin-top:4px;color:#2b251d;font:900 24px/1.15 Impact,'Arial Narrow',sans-serif}.rel-kpi small{display:block;margin-top:3px;color:#75634e;font:10px/1.3 monospace}
+.rel-info{padding:14px 0;color:#5c5042;font:12px/1.55 Georgia,serif}.rel-info b{color:#403527}
+.rel-dia{border:1px solid #a9997e;margin:0 0 14px;background:#f2ead98f}.rel-dia summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;list-style:none;background:#d3c5a88c;border-bottom:1px solid #a9997e}.rel-dia summary::-webkit-details-marker{display:none}.rel-dia summary:focus-visible{outline:3px solid #8d3128;outline-offset:-3px}
+.rel-dia summary .rel-data{font:900 16px/1.1 Impact,'Arial Narrow',sans-serif;letter-spacing:.06em;color:#29231b}.rel-dia summary .rel-data small{display:block;font:700 9px/1.2 monospace;color:#756653;margin-top:4px}.rel-dia summary .rel-pontos{text-align:right;font:900 19px/1.1 Impact,'Arial Narrow',sans-serif;color:#6f3828}.rel-dia summary .rel-pontos small{display:block;font:700 9px/1.3 monospace;color:#766451;margin-top:3px}.rel-dia summary .rel-pontos::after{content:"  ▾";font:12px monospace}.rel-dia:not([open]) summary .rel-pontos::after{content:"  ▸"}
+.rel-dia-conteudo{padding:3px 14px 13px}.rel-tabela{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:4px;font:12px/1.35 Georgia,serif}.rel-tabela th{padding:6px 0;color:#756958;border-bottom:1px solid #b9a98d;text-align:right;font:700 9px/1.3 monospace;text-transform:uppercase}.rel-tabela th:first-child{text-align:left;width:50%}.rel-tabela td{padding:7px 0;border-bottom:1px solid #d0c5ae;text-align:right;vertical-align:top}.rel-tabela td:first-child{text-align:left;padding-right:8px}.rel-tabela td:last-child{font-weight:700;font-variant-numeric:tabular-nums}.rel-tabela .rel-neg{color:#903a2c}.rel-tabela .rel-positivo{color:#365f40}
+.rel-sdr{padding-top:12px}.rel-sdr strong{display:block;color:#6b5d4a;font:700 9px/1.4 monospace;letter-spacing:.08em;text-transform:uppercase}.rel-sdr-lista{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.rel-sdr-lista span{padding:4px 6px;border:1px solid #bba98b;background:#ece2cc;color:#42392d;font:11px/1.2 monospace}.rel-sem{padding:14px 0;color:#756958;font:12px/1.5 Georgia,serif}.rel-rodape{border-top:3px double #9c8d72;margin-top:20px;padding-top:12px;color:#756958;font:10px/1.55 monospace}
+@media(max-width:520px){.rel-overlay{padding:8px}.rel-folha{max-height:calc(100dvh - 16px);padding:20px 16px}.rel-kpi{padding:10px 6px}.rel-kpi strong{font-size:20px}.rel-kpi span{font-size:8px}.rel-tabela{font-size:11px}.rel-dia-conteudo{padding-left:10px;padding-right:10px}.rel-cabecalho{padding-right:38px}.rel-classificacao{font-size:9px}}
 </style>
 </head>
 <body>
@@ -454,6 +473,7 @@ header .sub{color:#c4bbaa}header .sky{display:none}
 <footer id="rodape"></footer>
 </div>
 <div id="fim-overlay" class="fim-overlay" hidden><div id="fim-dialog" class="fim-dialog" role="dialog" aria-modal="true" aria-labelledby="fim-dialog-titulo" tabindex="-1"></div></div>
+<div id="rel-overlay" class="rel-overlay" hidden><div id="rel-folha" class="rel-folha" role="dialog" aria-modal="true" aria-labelledby="rel-titulo" tabindex="-1"><button type="button" id="rel-fechar" class="rel-fechar" aria-label="Fechar relatório">×</button><div id="rel-corpo"></div></div></div>
 <script>
 // CONTEST DOS CAPITÃES — dados do contest (tema Guerra Fria)
 // Atualizado automaticamente pelo G4 OS na rotina diária das 18h.
@@ -561,6 +581,7 @@ ${isLider ? '<div class="pos-status">✦ Tropas campeãs · parada da vitória �
 <div class="time-nome" style="color:${t.cor}">${t.nome}</div>
 <div class="cap">Capitão-General ${t.capitao}</div>
 <div class="pts">${numeroFmt(pts)}</div><div class="pts-label">pontos acumulados ajustados</div>
+<button type="button" class="rel-abrir" data-rel-time="${relEsc(t.id)}" aria-label="Abrir relatório diário de ${relEsc(t.nome)}">▣ Abrir dossiê diário</button>
 <div class="mini-stats">
 <div><b>${soma(t.id,'opps')}</b><span>OPPs</span></div>
 <div><b>${soma(t.id,'grid')}</b><span>no GRID</span></div>
@@ -739,6 +760,82 @@ document.addEventListener('keydown', e => {
  }
 });
 $('fim-overlay').addEventListener('click', e => { if (e.target === $('fim-overlay')) fimFechar(); });
+
+
+// Relatórios: as quantidades são brutas e as parcelas usam o mesmo cálculo do placar.
+const REL_METRICAS = [
+ ['opps','OPPs'],['menos3','Menos de 3 OPPs'],['atrasos','Atrasos'],['faltas','Faltas'],
+ ['grid','Dentro do GRID'],['forecast','Forecast na plataforma'],['oppsPlan','OPPs plan'],
+ ['corrida','Corrida da eficiência'],['meta','Meta do mês batida']
+];
+function relEsc(v){return String(v == null ? '' : v).replace(/[&<>"']/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function relData(v){const s=String(v||'').slice(0,10), p=s.split('-');return /^\d{4}-\d{2}-\d{2}$/.test(s) ? p[2]+'/'+p[1]+'/'+p[0] : s;}
+function relSdrs(d, tid){
+ const mapa=new Map();
+ (C.sdrDiario||[]).filter(x => x.time===tid && String(x.data||'').slice(0,10)===String(d.data||'').slice(0,10)).forEach(x => {
+  const nome=String(x.sdr||'').trim(); if (!nome) return;
+  mapa.set(nome,(mapa.get(nome)||0)+(Number(x.opps)||0));
+ });
+ return Array.from(mapa.entries());
+}
+function relDocumento(t){
+ const dias=(C.dias||[]).slice().sort((a,b)=>String(a.data||'').localeCompare(String(b.data||'')));
+ const qtd=dias.filter(d => d.porTime && Object.prototype.hasOwnProperty.call(d.porTime,t.id)).length;
+ const tamanho=integrantes(t.id), total=totalGeral(t.id);
+ const origem=typeof ultimaLeituraAoVivo!=='undefined' && ultimaLeituraAoVivo ? 'Última leitura ao vivo: '+new Date(ultimaLeituraAoVivo).toLocaleString('pt-BR') : 'Dados carregados no aparelho; aguardando leitura ao vivo.';
+ let corpo='<header class="rel-cabecalho"><span class="rel-classificacao">CONFIDENCIAL // ARQUIVO</span><span class="rel-codigo">Estado-maior · '+relEsc(C.temporada.nome)+' · Relatório por dia</span><h2 id="rel-titulo" class="rel-titulo">Dossiê de campanha<br>'+relEsc(t.nome)+'</h2><div class="rel-sub">Comandante: '+relEsc(t.capitao)+' · Início: '+relEsc(relData(C.temporada.inicio))+'</div></header>';
+ corpo+='<div class="rel-resumo"><div class="rel-kpi"><span>Total ajustado</span><strong>'+numeroFmt(total)+'</strong><small>pontos acumulados</small></div><div class="rel-kpi"><span>Dias com registro</span><strong>'+qtd+'</strong><small>para este time</small></div><div class="rel-kpi"><span>Efetivo</span><strong>'+tamanho+'</strong><small>4 ÷ '+tamanho+'</small></div></div>';
+ corpo+='<div class="rel-info"><b>Critério:</b> quantidades registradas são brutas; os pontos brutos de cada indicador (quantidade × regra) são multiplicados por <b>4 ÷ integrantes</b>. Os totais usam precisão integral antes da exibição; a soma das parcelas exibidas pode diferir por arredondamento. '+relEsc(origem)+'</div>';
+ if (!dias.length) corpo+='<div class="rel-sem">Nenhum dia registrado para esta temporada.</div>';
+ dias.forEach((dia,i) => {
+  const existe=dia.porTime && Object.prototype.hasOwnProperty.call(dia.porTime,t.id);
+  if (!existe){corpo+='<details class="rel-dia"><summary><span class="rel-data">'+relEsc(relData(dia.data))+'<small>REGISTRO '+String(i+1).padStart(2,'0')+'</small></span><span class="rel-pontos">SEM REGISTRO<small>PARA ESTE TIME</small></span></summary><div class="rel-dia-conteudo"><p class="rel-sem">Não há lançamento deste time nesta data.</p></div></details>';return;}
+  const d=tDoDia(dia,t.id), totalDiaAjustado=totalDia(dia,t.id), totalBruto=ptsBase(d);
+  corpo+='<details class="rel-dia" open><summary><span class="rel-data">'+relEsc(relData(dia.data))+'<small>REGISTRO '+String(i+1).padStart(2,'0')+' · BRUTO: '+fmt(totalBruto)+' PTS</small></span><span class="rel-pontos">'+fmt(totalDiaAjustado)+' PTS<small>TOTAL AJUSTADO</small></span></summary><div class="rel-dia-conteudo"><table class="rel-tabela"><thead><tr><th scope="col">Indicador</th><th scope="col">Qtd. bruta</th><th scope="col">Pts. ajustados</th></tr></thead><tbody>';
+  REL_METRICAS.forEach(([chave,rotulo]) => {const valor=Number(d[chave])||0, pontos=parcela(d,chave,t.id);corpo+='<tr><td>'+relEsc(rotulo)+'</td><td>'+numeroFmt(valor)+'</td><td class="'+(pontos<0?'rel-neg':pontos>0?'rel-positivo':'')+'">'+fmt(pontos)+'</td></tr>';});
+  corpo+='</tbody></table>';
+  const sdrs=relSdrs(dia,t.id);
+  corpo+='<div class="rel-sdr"><strong>OPPs por integrante · quantidades brutas</strong>'+(sdrs.length ? '<div class="rel-sdr-lista">'+sdrs.map(([nome,opps])=>'<span>'+relEsc(nome)+': <b>'+numeroFmt(opps)+'</b></span>').join('')+'</div>' : '<div class="rel-sem">Nenhum lançamento individual disponível nesta data.</div>')+'</div></div></details>';
+ });
+ return corpo+'<div class="rel-rodape">FIM DO DOSSIÊ · Os dados são os mesmos da plataforma e podem mudar após correções. “Confidencial” é apenas o estilo visual; este relatório não possui restrição de acesso.</div>';
+}
+let relTime=null, relFoco=null, relOverflow='';
+function relAtualizar(){
+ if (!relTime || $('rel-overlay').hidden) return;
+ const t=C.times.find(x=>x.id===relTime);if(!t){relFechar();return;}
+ const folha=$('rel-folha'), topo=folha.scrollTop, anterior=[...$('rel-corpo').querySelectorAll('details')];
+ const estados=anterior.map(x=>x.open), ativo=anterior.findIndex(x=>x.querySelector('summary')===document.activeElement);
+ $('rel-corpo').innerHTML=relDocumento(t);
+ if(estados.length) [...$('rel-corpo').querySelectorAll('details')].forEach((x,i)=>{if(i<estados.length)x.open=estados[i];});
+ if(ativo>=0){const alvo=$('rel-corpo').querySelectorAll('summary')[ativo];if(alvo)alvo.focus({preventScroll:true});}
+ folha.scrollTop=topo;
+}
+function relAbrir(id){
+ const t=C.times.find(x=>x.id===id);if(!t)return;
+ relFoco=document.activeElement;relOverflow=document.body.style.overflow;relTime=id;
+ $('rel-overlay').hidden=false;document.body.style.overflow='hidden';
+ relAtualizar();$('rel-folha').scrollTop=0;$('rel-folha').focus();
+}
+function relFechar(){
+ if ($('rel-overlay').hidden)return;
+ $('rel-overlay').hidden=true;document.body.style.overflow=relOverflow;
+ const id=relTime;relTime=null;
+ const fallback=[...$('arena').querySelectorAll('[data-rel-time]')].find(x=>x.getAttribute('data-rel-time')===id);
+ if(relFoco&&relFoco.isConnected)relFoco.focus();else if(fallback)fallback.focus();
+}
+$('arena').addEventListener('click',e=>{const btn=e.target.closest('[data-rel-time]');if(btn)relAbrir(btn.getAttribute('data-rel-time'));});
+$('rel-fechar').addEventListener('click',relFechar);
+$('rel-overlay').addEventListener('click',e=>{if(e.target===$('rel-overlay'))relFechar();});
+document.addEventListener('keydown',e=>{
+ if($('rel-overlay').hidden)return;
+ if(e.key==='Escape'){e.preventDefault();relFechar();return;}
+ if(e.key==='Tab'){
+  const els=[...$('rel-folha').querySelectorAll('button,summary')];if(!els.length)return;
+  const primeiro=els[0],ultimo=els[els.length-1];
+  if(e.shiftKey&&(document.activeElement===primeiro||document.activeElement===$('rel-folha'))){e.preventDefault();ultimo.focus();}
+  else if(!e.shiftKey&&document.activeElement===ultimo){e.preventDefault();primeiro.focus();}
+ }
+});
 
 function renderChart(){
 const dias = C.dias || [];
@@ -951,6 +1048,7 @@ $('rodape').textContent = 'Gabinete de guerra do comercial · offline · mostran
 $('rodape').textContent = 'Gabinete de guerra do comercial · Ao vivo · sincronizado às ' + new Date().toLocaleTimeString('pt-BR') + ' · operado pelo G4 OS';
 }
 renderArena(); renderChart(); renderSdrs(); renderMvp(); renderConquistas();
+relAtualizar();
 if (live !== false) renderFim();
 }
 function pullDados(){
@@ -1133,7 +1231,7 @@ if (cache && ((cache.dias||[]).length || (cache.sdrDiario||[]).length || (cache.
 // PWA — instalação como app no celular (GitHub Pages serve por https)
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
 (function(){
-var rEl = document.getElementById('rodape'); if (rEl) rEl.setAttribute('data-v', '3.2');
+var rEl = document.getElementById('rodape'); if (rEl) rEl.setAttribute('data-v', '3.3');
 var st = document.createElement('style'); st.textContent = '#rodape::after{content:" · v" attr(data-v)}'; document.head.appendChild(st);
 window.addEventListener('load', function () {
 navigator.serviceWorker.register('sw.js').then(function (reg) {
@@ -1144,7 +1242,7 @@ setInterval(function () { try { reg.update(); } catch (e) {} }, 300000);
 navigator.serviceWorker.addEventListener('controllerchange', function () { if (!window._swRecarregou) { window._swRecarregou = true; location.reload(); } });
 setInterval(function () {
 if (window._swRecarregou) return;
-fetch('versao.txt?_=' + Date.now()).then(function (r) { return r.text(); }).then(function (v) { v = (v || '').trim(); if (v && v !== '3.2') { window._swRecarregou = true; location.reload(); } }).catch(function () {});
+fetch('versao.txt?_=' + Date.now()).then(function (r) { return r.text(); }).then(function (v) { v = (v || '').trim(); if (v && v !== '3.3') { window._swRecarregou = true; location.reload(); } }).catch(function () {});
 }, 300000);
 })();
 }

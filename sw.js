@@ -5,7 +5,7 @@
  * IMPORTANTE: a cada release do app, mude o CACHE abaixo (ex.: contest-v2.5)
  * para forçar a reinstalação do SW em todos os aparelhos.
  */
-const CACHE = 'contest-v3.2';
+const CACHE = 'contest-v3.3';
 const ASSETS = [
   './',
   './index.html',

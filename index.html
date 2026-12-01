@@ -273,6 +273,38 @@ footer{margin-top:44px;text-align:center;color:var(--tx2);font-size:12px}
 .plane,.sweep,.bomba,.boom,.blip,.lado.under-attack .general-frame,.ataque-badge{animation:none !important}
 .bomba,.boom{display:none !important}
 }
+
+/* Encerramento da temporada — preserva os dados e a frente de batalha. */
+.fim-banner{position:relative;overflow:hidden;margin:20px 0 8px;padding:22px 24px;border:1px solid #9d792d;border-radius:16px;background:linear-gradient(115deg,#201c14,#151b2a 58%,#1c1715);box-shadow:0 0 38px #e0a9391c;color:#f6e7bb}
+.fim-banner:before{content:"★ ★ ★";position:absolute;right:18px;top:12px;font-size:17px;letter-spacing:.3em;color:#ffd677;opacity:.65}
+.fim-kicker{font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#e8bf63}
+.fim-banner h2{font-size:clamp(24px,5vw,38px);line-height:1.08;margin:7px 0;color:#fff2cf;font-weight:950}
+.fim-banner p{margin:5px 0 13px;color:#d7cbb1;font-size:14px}
+.fim-banner button{border:1px solid #d4a64b;background:#2f2618;color:#ffe3a1;border-radius:9px;padding:10px 14px;min-height:44px;font-size:14px;font-weight:850;cursor:pointer}
+.fim-overlay[hidden],.fim-banner[hidden]{display:none!important}
+.fim-overlay{position:fixed;z-index:9999;inset:0;display:grid;place-items:center;padding:16px;overflow:auto;background:radial-gradient(circle at 50% 35%,#302c28ed,#070a13f5 72%);backdrop-filter:blur(12px)}
+.fim-dialog{position:relative;isolation:isolate;overflow:hidden;width:min(760px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;text-align:center;border:1px solid #d0a34c;border-radius:22px;padding:26px 22px 22px;background:radial-gradient(ellipse at 50% 4%,#5c4a2699 0%,transparent 48%),linear-gradient(155deg,#20283a,#0e1320 54%,#211c18);box-shadow:0 0 0 1px #ffffff10,0 24px 90px #000c,0 0 70px #e4af4236;animation:fim-entrada .8s cubic-bezier(.16,1,.3,1) both}
+.fim-dialog>*:not(.fim-particulas){position:relative;z-index:1}
+.fim-close{position:absolute!important;z-index:3!important;top:12px;right:12px;border:1px solid #ffffff50;color:#f7e7c2;background:#101725cc;border-radius:50%;width:40px;height:40px;font-size:23px;cursor:pointer}
+.fim-rotulo{display:block;margin:4px auto;color:#e8c26f;font-size:10px;font-weight:900;letter-spacing:.25em;text-transform:uppercase}
+.fim-medalha{display:grid;place-items:center;margin:9px auto 3px;width:112px;height:112px;border-radius:50%;border:3px solid #f5d47e;background:radial-gradient(circle at 38% 28%,#fff4bb,#e1a634 36%,#75500f 76%);box-shadow:0 0 0 7px #d5a34738,0 0 60px #ffd36670,inset 0 0 0 5px #fff3bc3b;font-size:58px;animation:fim-gloria 1.6s .3s both}
+.fim-vitoria{margin:14px 0 3px;font-size:clamp(33px,8vw,66px);line-height:1;font-weight:1000;letter-spacing:.035em;color:#fff1c3;text-shadow:0 0 26px #e2aa5b80;animation:fim-titulo .8s .35s both}
+.fim-campeao{margin:8px 0 5px;color:var(--vencedor);font-size:clamp(26px,6vw,46px);line-height:1;font-weight:950;text-transform:uppercase;text-shadow:0 0 30px color-mix(in srgb,var(--vencedor),transparent 35%);animation:fim-titulo .8s .55s both}
+.fim-sub{margin:8px auto 16px;color:#d7dae2;font-size:14px;line-height:1.5;max-width:510px}
+.fim-placar{display:flex;justify-content:center;align-items:center;gap:13px;flex-wrap:wrap;margin:12px auto 18px;font-variant-numeric:tabular-nums}
+.fim-pontos{min-width:130px;display:flex;flex-direction:column;gap:3px;padding:10px 16px;border:1px solid #ffffff26;border-radius:12px;background:#070d19a8}
+.fim-pontos strong{font-size:28px;color:#fff3d4;line-height:1}.fim-pontos span{font-size:11px;color:#c6cbd7;font-weight:800}
+.fim-vs{font-size:12px;letter-spacing:.12em;color:#b6a87c;font-weight:900}
+.fim-provocacao{padding:13px 15px;border:1px solid #e8a35b66;border-radius:13px;background:#4e241b55;color:#f2d4bc;font-size:13px;line-height:1.5}
+.fim-provocacao b{color:#ffd080}.fim-dialog .fim-botao{margin-top:16px;min-height:44px;padding:10px 18px;border:1px solid #d8b45a;border-radius:10px;background:linear-gradient(135deg,#f4d781,#b47a29);color:#181309;font-size:14px;font-weight:900;cursor:pointer}
+.fim-particulas{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.fim-particulas i{position:absolute;top:-12%;left:var(--x);width:var(--w);height:var(--h);background:var(--c);opacity:0;transform:rotate(0);animation:fim-confete var(--d) var(--delay) ease-in forwards}
+@keyframes fim-entrada{from{opacity:0;transform:translateY(35px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fim-gloria{0%{opacity:0;transform:scale(.3) rotate(-40deg)}65%{opacity:1;transform:scale(1.16) rotate(8deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes fim-titulo{from{opacity:0;transform:translateY(18px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes fim-confete{0%{opacity:1;transform:translateY(0) rotate(0)}90%{opacity:.9}100%{opacity:0;transform:translateY(115vh) rotate(720deg)}}
+@media(max-width:480px){.fim-dialog{padding:20px 14px}.fim-medalha{width:82px;height:82px;font-size:42px}.fim-banner{padding:19px 16px}.fim-banner:before{font-size:12px}.fim-pontos{min-width:100px;padding:9px}.fim-pontos strong{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.fim-dialog,.fim-medalha,.fim-vitoria,.fim-campeao,.fim-particulas i{animation:none!important}.fim-particulas{display:none}}
 </style>
 </head>
 <body>
@@ -286,6 +318,7 @@ footer{margin-top:44px;text-align:center;color:var(--tx2);font-size:12px}
 <div class="plane p2"><svg viewBox="0 0 64 64"><path d="M32 2 L36 14 L58 26 L58 32 L36 30 L34 46 L42 52 L42 56 L32 53 L22 56 L22 52 L30 46 L28 30 L6 32 L6 26 L28 14 Z"/></svg></div>
 </div>
 </header>
+<section id="fim-banner" class="fim-banner" hidden aria-label="Resultado do contest"></section>
 <section>
 <div class="titulo-secao">📜 Regras de engajamento · como se pontua na guerra</div>
 <div class="lan-hint">Valores brutos das regras. Cada parcela é ajustada por 4 ÷ integrantes do time, sem arredondamento antes da soma.</div>
@@ -358,6 +391,7 @@ footer{margin-top:44px;text-align:center;color:var(--tx2);font-size:12px}
 </section>
 <footer id="rodape"></footer>
 </div>
+<div id="fim-overlay" class="fim-overlay" hidden><div id="fim-dialog" class="fim-dialog" role="dialog" aria-modal="true" aria-labelledby="fim-dialog-titulo" tabindex="-1"></div></div>
 <script>
 // CONTEST DOS CAPITÃES — dados do contest (tema Guerra Fria)
 // Atualizado automaticamente pelo G4 OS na rotina diária das 18h.
@@ -601,6 +635,61 @@ teleLog('SISTEMA TÁTICO ONLINE · TELEMETRIA ATIVA');
 }
 memoriaFrente = { i0: a, i1: b, lid: lidIdx, teveDados: nDias > 0 };
 }
+
+// Cerimônia usa o mesmo cálculo ajustado do placar e só é liberada após leitura ao vivo.
+let fimDados = null, fimFocoAnterior = null, fimOverflowAnterior = '';
+function fimResultado(){
+ const times = C.times || [], dias = C.dias || [];
+ if (times.length !== 2 || !dias.some(d => d.porTime && times.some(t => d.porTime[t.id]))) return null;
+ const [a,b] = times, an = totalNumerador(a.id), bn = totalNumerador(b.id);
+ const cmp = an * integrantes(b.id) - bn * integrantes(a.id);
+ if (!cmp) return {empate:true, a:a, b:b, pa:an/integrantes(a.id), pb:bn/integrantes(b.id)};
+ return cmp > 0 ? {empate:false, vencedor:a, perdedor:b, pv:an/integrantes(a.id), pp:bn/integrantes(b.id)} : {empate:false, vencedor:b, perdedor:a, pv:bn/integrantes(b.id), pp:an/integrantes(a.id)};
+}
+function fimConfete(){
+ const colors = ['#f7d775','#f6f0d8','#db9f33','#4f7bff','#eeb18d'];
+ return Array.from({length:44},(_,i) => '<i style="--x:'+((i*47+13)%100)+'%;--w:'+(4+i%6)+'px;--h:'+(7+i%9)+'px;--d:'+(3.6+(i%7)*.35)+'s;--delay:'+((i%13)*.12)+'s;--c:'+colors[i%colors.length]+'"></i>').join('');
+}
+function fimFechar(){
+ const overlay = $('fim-overlay'); if (overlay.hidden) return;
+ overlay.hidden = true; document.body.style.overflow = fimOverflowAnterior;
+ if (fimFocoAnterior && fimFocoAnterior.isConnected) fimFocoAnterior.focus();
+}
+function fimAbrir(){
+ if (!fimDados) return;
+ const d=fimDados, dialog=$('fim-dialog'), overlay=$('fim-overlay');
+ if (overlay.hidden) { fimFocoAnterior=document.activeElement; fimOverflowAnterior=document.body.style.overflow; }
+ const conteudo = d.empate
+ ? '<span class="fim-rotulo">FIM DE TEMPORADA · PLACAR AJUSTADO</span><div class="fim-medalha" aria-hidden="true">🤝</div><h2 class="fim-vitoria" id="fim-dialog-titulo">EMPATE HISTÓRICO</h2><div class="fim-sub">Ninguém soltou a linha de frente. Honra às duas tropas!</div><div class="fim-placar"><div class="fim-pontos"><strong>'+numeroFmt(d.pa)+'</strong><span>'+d.a.nome+'</span></div><b class="fim-vs">VS</b><div class="fim-pontos"><strong>'+numeroFmt(d.pb)+'</strong><span>'+d.b.nome+'</span></div></div>'
+ : '<span class="fim-rotulo">FIM DE TEMPORADA · PLACAR AJUSTADO</span><div class="fim-medalha" aria-hidden="true">🏆</div><h2 class="fim-vitoria" id="fim-dialog-titulo">VITÓRIA!</h2><div class="fim-campeao">'+d.vencedor.nome+'</div><div class="fim-sub">A missão foi cumprida. Hoje, a glória pertence a vocês.<br>General '+d.vencedor.capitao+', sua tropa escreveu história!</div><div class="fim-placar"><div class="fim-pontos"><strong>'+numeroFmt(d.pv)+'</strong><span>🏆 '+d.vencedor.nome+'</span></div><b class="fim-vs">VS</b><div class="fim-pontos"><strong>'+numeroFmt(d.pp)+'</strong><span>'+d.perdedor.nome+'</span></div></div><div class="fim-provocacao"><b>📜 CONVOCAÇÃO AO TRATADO DE RENDIÇÃO</b><br>'+d.perdedor.nome+', a churrasqueira aguarda seus serviços e a lendária camiseta da humilhação já está sendo passada. A revanche começa na próxima temporada. 😏</div>';
+ dialog.style.setProperty('--vencedor', d.empate ? '#f5d47e' : d.vencedor.cor);
+ dialog.innerHTML='<div class="fim-particulas" aria-hidden="true">'+fimConfete()+'</div><button type="button" class="fim-close" aria-label="Fechar celebração">×</button>'+conteudo+'<button type="button" class="fim-botao">Continuar para o placar</button>';
+ overlay.hidden=false; document.body.style.overflow='hidden';
+ dialog.querySelector('.fim-close').addEventListener('click',fimFechar);
+ dialog.querySelector('.fim-botao').addEventListener('click',fimFechar);
+ dialog.focus();
+}
+function renderFim(){
+ const banner=$('fim-banner'); fimDados=fimResultado();
+ if (!fimDados){banner.hidden=true;fimFechar();return;}
+ const d=fimDados;
+ banner.innerHTML=d.empate ? '<div class="fim-kicker">⚔️ Resultado oficial · pontos ajustados</div><h2>Empate histórico!</h2><p>'+d.a.nome+' '+numeroFmt(d.pa)+' × '+numeroFmt(d.pb)+' '+d.b.nome+'</p><button type="button" id="fim-replay">▶ Rever cerimônia</button>' : '<div class="fim-kicker">🏆 Resultado oficial · pontos ajustados</div><h2>'+d.vencedor.nome+' conquistou a vitória!</h2><p>'+numeroFmt(d.pv)+' × '+numeroFmt(d.pp)+' · '+d.perdedor.nome+', confiram o tratado de rendição. 😏</p><button type="button" id="fim-replay">▶ Rever cerimônia</button>';
+ banner.hidden=false; $('fim-replay').addEventListener('click',fimAbrir);
+ if (!$('fim-overlay').hidden) { fimAbrir(); return; }
+ try { if (!sessionStorage.getItem('contestCerimoniaV1')) { sessionStorage.setItem('contestCerimoniaV1','1'); fimAbrir(); } }
+ catch(e){ if (!renderFim.jaMostrou) { renderFim.jaMostrou=true; fimAbrir(); } }
+}
+document.addEventListener('keydown', e => {
+ const dialog=$('fim-dialog'); if ($('fim-overlay').hidden) return;
+ if (e.key==='Escape') { fimFechar(); return; }
+ if (e.key==='Tab') {
+  const botoes=[...dialog.querySelectorAll('button')], primeiro=botoes[0], ultimo=botoes[botoes.length-1];
+  if (e.shiftKey && (document.activeElement===primeiro || document.activeElement===dialog)) { e.preventDefault(); ultimo.focus(); }
+  else if (!e.shiftKey && document.activeElement===ultimo) { e.preventDefault(); primeiro.focus(); }
+ }
+});
+$('fim-overlay').addEventListener('click', e => { if (e.target === $('fim-overlay')) fimFechar(); });
+
 function renderChart(){
 const dias = C.dias || [];
 if (dias.length < 2){ $('chart').innerHTML = '<div class="vazio">A cronologia da guerra aparece a partir do segundo dia de combate. 📈</div>'; return; }
@@ -798,7 +887,7 @@ conquistas: d.conquistas || []
 limpo.dias.forEach(function(x){ x.label = limpaLabel(x.label, x.data); });
 const txt = JSON.stringify(limpo);
 if (txt === dadosAnteriores){
-if (live !== false) $('rodape').textContent = 'Gabinete de guerra do comercial · Ao vivo · sincronizado às ' + new Date().toLocaleTimeString('pt-BR') + ' · operado pelo G4 OS';
+if (live !== false) { $('rodape').textContent = 'Gabinete de guerra do comercial · Ao vivo · sincronizado às ' + new Date().toLocaleTimeString('pt-BR') + ' · operado pelo G4 OS'; if ($('fim-banner').hidden) renderFim(); }
 return;
 }
 dadosAnteriores = txt;
@@ -812,6 +901,7 @@ $('rodape').textContent = 'Gabinete de guerra do comercial · offline · mostran
 $('rodape').textContent = 'Gabinete de guerra do comercial · Ao vivo · sincronizado às ' + new Date().toLocaleTimeString('pt-BR') + ' · operado pelo G4 OS';
 }
 renderArena(); renderChart(); renderSdrs(); renderMvp(); renderConquistas();
+if (live !== false) renderFim();
 }
 function pullDados(){
 if (window.google && google.script && google.script.run){

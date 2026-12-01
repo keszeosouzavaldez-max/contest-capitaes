@@ -5,7 +5,7 @@
  * IMPORTANTE: a cada release do app, mude o CACHE abaixo (ex.: contest-v2.5)
  * para forçar a reinstalação do SW em todos os aparelhos.
  */
-const CACHE = 'contest-v3.1';
+const CACHE = 'contest-v3.2';
 const ASSETS = [
   './',
   './index.html',
@@ -16,6 +16,7 @@ const ASSETS = [
   './apple-touch-icon.png',
   './og-image.jpg',
   './bunker-vitoria.png',
+  './pos-guerra.png',
   './favicon.svg',
   './versao.txt'
 ];

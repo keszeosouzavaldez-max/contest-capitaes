@@ -315,9 +315,61 @@ footer{margin-top:44px;text-align:center;color:var(--tx2);font-size:12px}
 @keyframes fim-pulso{50%{opacity:.25}}
 @media(max-width:520px){.fim-overlay{padding:8px}.fim-dialog{max-height:calc(100dvh - 16px);padding:18px 14px}.fim-banner{padding:18px 15px}.fim-banner:after{font-size:8px}.fim-comando{font-size:8px;margin-bottom:12px}.fim-rotulo{font-size:9px}.fim-vitoria{font-size:clamp(41px,10vw,58px)}.fim-campeao{font-size:clamp(25px,7vw,38px)}.fim-sub{font-size:12px}.fim-provocacao{font-size:12px}.fim-placar{margin:9px auto}.fim-dialog .fim-botao{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.fim-dialog,.fim-vitoria,.fim-campeao,.fim-rotulo,.fim-sub,.fim-placar,.fim-provocacao,.fim-dialog .fim-botao,.fim-luz{animation:none!important}.fim-cenario{display:none}}
+
+/* ===== PÓS-GUERRA — o placar segue como fonte do vencedor ===== */
+body{background:linear-gradient(180deg,rgba(8,10,12,.64),rgba(9,11,14,.91) 900px,rgba(9,11,14,.96)),url('pos-guerra.png') center top/cover fixed no-repeat;background-color:#0a0b0d}
+header{padding:20px 12px 25px;border-bottom:1px solid #806d51;background:linear-gradient(180deg,#080a0bb5,#10110eb0);box-shadow:0 20px 50px #0004}
+header .stamp{position:relative;top:auto;left:auto;transform:rotate(-1deg);animation:none;z-index:auto;display:inline-block;max-width:100%;font-size:10px;line-height:1.5;color:#e9c890;border:1px solid #ad8960;background:#11130fd9;box-shadow:0 2px 12px #0008}
+header h1{font-family:Impact,'Arial Narrow',sans-serif;letter-spacing:.085em;color:#e6dec7;text-shadow:0 3px #3a3025,0 0 35px #d37a3560}
+header .sub{color:#c4bbaa}header .sky{display:none}
+.titulo-secao{color:#bdb3a1;letter-spacing:.16em}.titulo-secao::before{color:#c49358}.titulo-secao::after{background:#6f604b}
+.pos-cinzas{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:20}
+.pos-cinzas i{position:absolute;top:-20px;left:var(--x);width:var(--w);height:var(--w);border-radius:50%;background:var(--c);box-shadow:0 0 5px #f4a35a40;opacity:0;animation:pos-cair var(--d) var(--t) linear infinite}
+@keyframes pos-cair{0%{transform:translate(0,-10px) rotate(0);opacity:0}10%{opacity:.6}90%{opacity:.38}100%{transform:translate(var(--dx),105vh) rotate(380deg);opacity:0}}
+.arena{gap:14px}.general-frame{overflow:visible;border-radius:5px;border:1px solid #514e43;border-top:3px solid #8d7551;padding:28px 18px 16px;background:linear-gradient(180deg,#1c1f1fe8,#101318fa 49%,#111317fd);box-shadow:0 13px 35px #0008,inset 0 0 38px #0008}
+.lado.gloria .general-frame{border-top-color:#d7ae64;box-shadow:0 12px 35px #0009,inset 0 0 38px #c18a3020}
+.lado.sob-fogo .general-frame{animation:none;border-top-color:#74463a;background:linear-gradient(180deg,#28211fe8,#151516fa 52%,#111316fd);box-shadow:0 12px 35px #0009,inset 0 0 44px #0009}
+.arena .missil,.arena .bomba,.arena .boom{display:none!important}.lado.under-attack .general-frame{animation:none!important}
+.foto-frame{width:160px;margin:20px auto 14px;border-radius:2px;padding:5px;z-index:2}.foto-frame img{border-radius:0}
+.gloria .foto-frame{border:3px double #e2c17d;box-shadow:0 0 0 4px #30271a,0 0 38px #e2ae4f80}
+.gloria .foto-frame img{filter:sepia(.2) saturate(1.05) contrast(1.05) brightness(1.05)}
+.sob-fogo .foto-frame{border-color:#51433b;background:#100d0c;box-shadow:0 0 0 4px #15120f,0 0 25px #b74c2638;transform:rotate(-2deg)}
+.sob-fogo .foto-frame img{filter:grayscale(.85) sepia(.45) contrast(1.35) brightness(.68)}
+.sob-fogo .fogo{display:none}.sob-fogo .fumaca{display:block;background:#948f86;animation-duration:7s}
+.foto-frame .pos-extra{position:absolute;inset:0;pointer-events:none;z-index:5}
+.pos-queimado{position:absolute;left:4px;right:4px;top:4px;height:calc(160px - 12px);background:radial-gradient(ellipse at 5% 8%,#130e0be8 0 8%,transparent 31%),radial-gradient(ellipse at 95% 6%,#1d100beb 0 7%,#79331568 20%,transparent 38%),radial-gradient(ellipse at 92% 93%,#1a100de8 0 8%,#a3411e57 20%,transparent 38%),radial-gradient(ellipse at 5% 92%,#110d0cec 0 7%,transparent 31%);box-shadow:inset 0 0 17px #1b0b05d9;mix-blend-mode:multiply}
+.pos-trincas{position:absolute;left:4px;right:4px;top:4px;width:calc(100% - 8px);height:calc(160px - 12px);opacity:.65}
+.pos-selo{position:absolute;bottom:52px;left:-9px;transform:rotate(-11deg);border:2px solid #bc6653;color:#f49b82;background:#1e100edb;padding:4px 6px;font:900 10px Impact,'Arial Narrow',sans-serif;letter-spacing:.1em;box-shadow:0 2px 9px #0009}
+.pos-bandeira{position:absolute;width:67px;height:96px;right:-51px;top:-23px;filter:drop-shadow(0 3px 3px #0009)}
+.pos-mastro{position:absolute;left:4px;top:3px;width:3px;height:88px;background:linear-gradient(90deg,#635849,#d2c5a9,#605447);border-radius:3px}
+.pos-pano{position:absolute;left:7px;top:5px;width:55px;height:36px;transform-origin:left center;animation:pos-bandeira 2.4s ease-in-out infinite alternate}
+.pos-pano svg{width:100%;height:100%}
+@keyframes pos-bandeira{0%{transform:skewY(-4deg) scaleX(.95)}50%{transform:skewY(3deg) scaleX(1)}100%{transform:skewY(-3deg) scaleX(.88)}}
+.pos-orbita-base{position:absolute;left:50%;top:-23px;width:200px;height:200px;transform:translateX(-50%)}
+.pos-orbita{position:absolute;inset:0;border:1px dashed #e4c17862;border-radius:50%;animation:pos-girar 18s linear infinite}
+.pos-orbita.pos-segunda{animation-delay:-9s;border-color:transparent}
+.pos-canhao{position:absolute;top:-16px;left:50%;width:48px;height:32px;margin-left:-24px;filter:drop-shadow(0 3px 4px #000c);animation:pos-contragiro 18s linear infinite}
+.pos-segunda .pos-canhao{animation-delay:-9s}.pos-canhao svg{width:100%;height:100%}
+@keyframes pos-girar{to{transform:rotate(360deg)}}@keyframes pos-contragiro{to{transform:rotate(-360deg)}}
+.pos-insignias{position:absolute;right:-19px;bottom:37px;display:flex;flex-direction:column;gap:3px}
+.pos-insignia{width:25px;height:25px;border:2px solid #f3d68c;border-radius:50%;background:radial-gradient(circle,#f9e6a7,#b98a38 67%,#6e4c1f);color:#4b3413;font:900 15px/21px Georgia,serif;text-align:center;box-shadow:0 2px 7px #000a,0 0 10px #e8bc6655}
+.pos-insignia:nth-child(2){transform:translateX(5px)}
+.pos-status{display:inline-block;margin:4px 0 8px;padding:4px 9px;border:1px solid #a98d5c;color:#e1c491;background:#261e14cc;font:700 10px/1.3 monospace;letter-spacing:.13em;text-transform:uppercase}
+.sob-fogo .pos-status{border-color:#9b6456;color:#d7a18e;background:#291715cc}
+.pill.gloria-badge,.pill.bombardeado-badge{display:none!important}
+.estrelas{font-size:13px;letter-spacing:4px;margin-top:5px}.faixa{font-family:monospace}
+.pos-frente{border:1px solid #70614d;padding:12px 9px;background:linear-gradient(180deg,#201c18ee,#111416ef);text-align:center;box-shadow:0 8px 25px #0008}
+.pos-frente .pos-icone{font-size:28px;line-height:1;color:#d6b477}.pos-frente strong{display:block;color:#e1d3b9;font:900 14px/1.1 Impact,'Arial Narrow',sans-serif;letter-spacing:.08em;margin:6px 0}
+.pos-frente span{display:block;color:#b9aa91;font:10px/1.4 monospace}.pos-frente .pos-diferenca{color:#e2bc85;font-size:12px;font-weight:900;margin:7px 0}
+.tele{background:#0a0c0cf2;border-color:#5a5142;color:#bcaa90;font-family:monospace;border-radius:2px}
+.mapwrap .fmap{border-color:#5a5142;border-radius:2px;filter:sepia(.45) saturate(.75)}
+.chart-box,.lan-card,.regra,.sdr-card,.conq-card{box-shadow:0 8px 26px #0005}
+@media(max-width:720px){body{background-attachment:scroll;background-size:auto 1100px}.arena{gap:14px}.general-frame{padding:24px 12px 15px}.foto-frame{width:146px;margin-top:24px}.pos-queimado,.pos-trincas{height:134px}.pos-orbita-base{width:186px;height:186px;top:-22px}.pos-frente{padding:11px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.pos-frente strong{margin:0}.pos-frente span{display:inline}.pos-frente .pos-diferenca{margin:0}.pos-bandeira{right:-49px}}
+@media(prefers-reduced-motion:reduce){.pos-cinzas,.pos-cinzas i{display:none!important}.pos-orbita,.pos-canhao,.pos-pano,.fumaca,.spark{animation:none!important}}
 </style>
 </head>
 <body>
+<div class="pos-cinzas" id="pos-cinzas" aria-hidden="true"></div>
 <div class="wrap">
 <header>
 <div class="stamp">Operação Temporada 1 · Frente Comercial · Início 25/11/2026</div>
@@ -330,12 +382,7 @@ footer{margin-top:44px;text-align:center;color:var(--tx2);font-size:12px}
 </header>
 <section id="fim-banner" class="fim-banner" hidden aria-label="Resultado do contest"></section>
 <section>
-<div class="titulo-secao">📜 Regras de engajamento · como se pontua na guerra</div>
-<div class="lan-hint">Valores brutos das regras. Cada parcela é ajustada por 4 ÷ integrantes do time, sem arredondamento antes da soma.</div>
-<div class="regras-grid" id="regras"></div>
-</section>
-<section>
-<div class="titulo-secao">Frente de batalha</div>
+<div class="titulo-secao">Frente de batalha · cenário pós-guerra</div>
 <div class="hazard" id="hazard"><div class="txt"></div></div>
 <div class="arena" id="arena">
 <div class="lado" id="lado-esq"></div>
@@ -351,6 +398,11 @@ footer{margin-top:44px;text-align:center;color:var(--tx2);font-size:12px}
 <svg class="fmap" viewBox="0 0 1000 44" preserveAspectRatio="none"><rect x="0" y="0" width="1000" height="44" fill="#0d1017"/><line x1="200" y1="0" x2="200" y2="44" stroke="#1a2130" stroke-dasharray="3 6"/><line x1="400" y1="0" x2="400" y2="44" stroke="#1a2130" stroke-dasharray="3 6"/><line x1="600" y1="0" x2="600" y2="44" stroke="#1a2130" stroke-dasharray="3 6"/><line x1="800" y1="0" x2="800" y2="44" stroke="#1a2130" stroke-dasharray="3 6"/><rect x="0" y="0" width="500" height="44" fill="#4f7bff" opacity=".07"/><rect x="500" y="0" width="500" height="44" fill="#e04343" opacity=".07"/><g id="frente" style="transition:transform 1.2s cubic-bezier(.55,.1,.25,1)"><path d="M500 0 L491 7 L507 15 L492 23 L505 31 L493 37 L500 44" stroke="#ffc43d" stroke-width="2.4" fill="none" opacity=".22" transform="translate(3 0)"/><path d="M500 0 L491 7 L507 15 L492 23 L505 31 L493 37 L500 44" stroke="#ffc43d" stroke-width="1.6" fill="none"/><circle cx="500" cy="22" r="3.4" fill="none" stroke="#ffc43d" stroke-width="1.4"/><line x1="495" y1="17" x2="505" y2="27" stroke="#ffc43d" stroke-width="1.2"/><line x1="505" y1="17" x2="495" y2="27" stroke="#ffc43d" stroke-width="1.2"/></g></svg>
 </div>
 <div class="tele" id="tele"></div>
+</section>
+<section>
+<div class="titulo-secao">📜 Regras de engajamento · como se pontua na guerra</div>
+<div class="lan-hint">Valores brutos das regras. Cada parcela é ajustada por 4 ÷ integrantes do time, sem arredondamento antes da soma.</div>
+<div class="regras-grid" id="regras"></div>
 </section>
 <section>
 <div class="titulo-secao">Cronologia da guerra</div>
@@ -478,7 +530,14 @@ const comb = C.guerra && C.guerra.diasCombate ? ' · ' + C.guerra.diasCombate + 
 document.querySelector('.stamp').textContent = 'Operação ' + C.temporada.nome + ' · Frente Comercial · Início ' + (C.temporada.inicio.split('-').reverse().join('/')) + comb;
 }
 const BOMBA_SVG = '<div class="bomba"><svg viewBox="0 0 24 40"><path d="M12 1 C17 9 18 15 18 21 C18 29 15 35 12 39 C9 35 6 29 6 21 C6 15 7 9 12 1 Z" fill="#1d212b"/><ellipse cx="12" cy="21" rx="4.5" ry="11" fill="#14171f"/><path d="M8 35 L4 39 M16 35 L20 39" stroke="#14171f" stroke-width="2"/></svg></div><div class="boom"></div>';
-function ladoHTML(t, pts, isLider){
+const POS_CANHAO = '<svg viewBox="0 0 72 46" aria-hidden="true"><path d="M14 23 L22 23 L23 18 L43 18 L43 22 L63 8 L66 12 L47 27 L47 32 L15 32 Z" fill="#d6b675" stroke="#362b1a" stroke-width="2"/><path d="M18 32 L12 37 L49 37 L44 32" fill="#806b43" stroke="#34291b" stroke-width="2"/><circle cx="25" cy="34" r="8" fill="#353329" stroke="#e3c783" stroke-width="2"/><circle cx="25" cy="34" r="3" fill="#d6b675"/><path d="M55 11 L63 5 L68 9 L61 15" fill="#f4d991"/></svg>';
+const POS_CRACK = '<svg class="pos-trincas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M94 2 L81 18 L86 27 L73 37 M81 18 L67 13 M6 3 L17 14 L12 26 L25 34 M17 14 L28 9 M97 95 L83 80 L89 72 L77 64 M83 80 L70 87 M3 94 L14 84 L11 73" fill="none" stroke="#ddad81" stroke-opacity=".55" stroke-width=".75"/><path d="M94 2 L81 18 L86 27 L73 37 M6 3 L17 14 L12 26 L25 34 M97 95 L83 80 L89 72 L77 64" fill="none" stroke="#090705" stroke-width="1.6"/></svg>';
+function posExtras(vitoria, rendido){
+ if (vitoria) return '<div class="pos-extra" aria-hidden="true"><div class="pos-orbita-base"><div class="pos-orbita"><div class="pos-canhao">'+POS_CANHAO+'</div></div><div class="pos-orbita pos-segunda"><div class="pos-canhao">'+POS_CANHAO+'</div></div></div><div class="pos-insignias"><span class="pos-insignia">★</span><span class="pos-insignia">★</span><span class="pos-insignia">★</span></div></div>';
+ if (rendido) return '<div class="pos-extra" aria-hidden="true"><div class="pos-queimado"></div>'+POS_CRACK+'<span class="pos-selo">RENDIÇÃO</span><div class="pos-bandeira"><i class="pos-mastro"></i><div class="pos-pano"><svg viewBox="0 0 80 50"><path d="M1 1 C21 -1 30 10 48 5 C60 2 71 2 79 6 L79 43 C61 36 54 42 40 43 C22 47 14 38 1 41 Z" fill="#f0ede3" stroke="#9b9688" stroke-width="1.5"/><path d="M16 4 C20 15 18 30 15 42 M39 6 C43 16 43 31 39 43 M62 4 C65 14 64 29 61 40" fill="none" stroke="#c8c3b5" stroke-width="1.5" opacity=".7"/></svg></div></div></div>';
+ return '';
+}
+function ladoHTML(t, pts, isLider, isPerdedor){
 const dias = C.dias || [];
 const dia = dias[dias.length - 1];
 const d = dia ? tDoDia(dia, t.id) : null;
@@ -492,11 +551,13 @@ ${t.uniforme ? `<div class="quepe" style="${t.uniforme.quepe || 'top:-2%;width:5
 <div class="fogo"></div>
 <div class="fumaca f1"></div><div class="fumaca f2"></div>
 <div class="spark" style="top:4%;left:6%">✦</div><div class="spark" style="top:12%;right:8%;animation-delay:.8s">✦</div><div class="spark" style="bottom:26%;left:3%;animation-delay:.4s">✦</div>
+${posExtras(isLider, isPerdedor)}
 <div class="estrelas">★ ★ ★ ★ ★</div>
 <div class="faixa">General ${t.capitao}</div>
 </div>
 <div class="pill gloria-badge">🏆 VITÓRIA E GLÓRIA</div>
 <div class="pill bombardeado-badge">🔥 BOMBARDEADO</div>
+${isLider ? '<div class="pos-status">✦ Tropas campeãs · parada da vitória ✦</div>' : isPerdedor ? '<div class="pos-status">⚑ Frente rendida · tratado em vigor</div>' : ''}
 <div class="time-nome" style="color:${t.cor}">${t.nome}</div>
 <div class="cap">Capitão-General ${t.capitao}</div>
 <div class="pts">${numeroFmt(pts)}</div><div class="pts-label">pontos acumulados ajustados</div>
@@ -601,8 +662,8 @@ const empate = comparacao === 0;
 const lider = empate ? null : (comparacao > 0 ? t1 : t2);
 const perdedor = empate ? null : (comparacao > 0 ? t2 : t1);
 const diff = Math.abs(a - b);
-$('lado-esq').innerHTML = ladoHTML(t1, a, lider === t1);
-$('lado-dir').innerHTML = ladoHTML(t2, b, lider === t2);
+$('lado-esq').innerHTML = ladoHTML(t1, a, lider === t1 && nDias > 0, perdedor === t1 && nDias > 0);
+$('lado-dir').innerHTML = ladoHTML(t2, b, lider === t2 && nDias > 0, perdedor === t2 && nDias > 0);
 $('lado-esq').classList.toggle('gloria', lider === t1 && nDias > 0);
 $('lado-esq').classList.toggle('sob-fogo', perdedor === t1 && nDias > 0);
 $('lado-dir').classList.toggle('gloria', lider === t2 && nDias > 0);
@@ -610,38 +671,17 @@ $('lado-dir').classList.toggle('sob-fogo', perdedor === t2 && nDias > 0);
 const arena = document.getElementById('arena');
 arena.classList.toggle('ataque-d2e', lider === t1 && nDias > 0);
 arena.classList.toggle('ataque-e2d', lider === t2 && nDias > 0);
-const [dc, dt, cor] = defcon(diff);
-$('meio').innerHTML = `<div class="radar"><div class="sweep"></div><div class="blip" style="top:30%;left:62%"></div><div class="blip" style="top:58%;left:34%;animation-delay:1.6s"></div></div>
-<div class="defcon" style="border-color:${cor};color:${cor}">${dc}</div>
-<div class="defcon-sub" style="color:${cor}">${dt}</div>
-<div class="vs-x">VS</div>
-<div class="intel">${empate ? 'Fronte congelada' : 'Intel: ' + lider.nome + ' na frente ' + fmt(lider === t1 ? a - b : b - a)}</div>
-<div class="vs-sub">${nDias} ${nDias === 1 ? 'dia de combate' : 'dias de combate'}</div>`;
+$('meio').innerHTML = `<div class="pos-frente"><div class="pos-icone" aria-hidden="true">◈</div><strong>CESSAR-FOGO</strong><span>FIM DAS HOSTILIDADES</span><span class="pos-diferenca">${empate ? 'EMPATE' : 'VANTAGEM: ' + numeroFmt(diff) + ' PTS'}</span><span>${nDias} ${nDias === 1 ? 'DIA REGISTRADO' : 'DIAS REGISTRADOS'}</span></div>`;
 // ===== Linha de frente v2: mapa, telemetria e eventos =====
 $('map-esq').innerHTML = '◤ <span style="color:' + t1.cor + '">' + t1.nome.toUpperCase() + '</span>';
 $('map-dir').innerHTML = '<span style="color:' + t2.cor + '">' + t2.nome.toUpperCase() + '</span> ◤';
 const lidIdx = lider === t1 ? 0 : lider === t2 ? 1 : null;
 frenteFase(lidIdx, diff);
 if (memoriaFrente && memoriaFrente.teveDados && nDias > 0){
-const dM = a - memoriaFrente.i0, dI = b - memoriaFrente.i1;
-if (memoriaFrente.lid !== lidIdx){
-if (lider) alertaFrente('▲▲ ALERTA VERMELHO · ' + lider.nome.toUpperCase() + ' ASSUME A FRENTE ▲▲');
-else alertaFrente('// FRENTE CONGELADA · EQUILÍBRIO DE FORÇAS //');
-teleLog(lider ? 'MUDANÇA DE COMANDO · ' + lider.nome.toUpperCase() + ' ASSUME A FRENTE' : 'EQUILÍBRIO DE FORÇAS · FRENTE CONGELADA', 'warn');
-}
-if (dM !== 0 || dI !== 0){
-let dir = null, ganho = 0, alvoId = null, quem = 0;
-if (dM > dI){ dir = 'd2e'; ganho = dM; alvoId = 'lado-dir'; quem = 0; }
-else if (dI > dM){ dir = 'e2d'; ganho = dI; alvoId = 'lado-esq'; quem = 1; }
-if (dir && ganho !== 0){
-const qtd = Math.max(1, Math.min(3, Math.round(Math.abs(ganho) / 3)));
-flutuarFrente(quem, ganho);
-teleLog(ganho > 0 ? 'LANÇAMENTO: ' + C.times[quem].nome.toUpperCase() + ' · MÍSSIL EM ROTA (' + qtd + ')' : 'CORREÇÃO REGISTRADA · ' + C.times[quem].nome.toUpperCase() + ' ' + fmt(ganho) + ' PTS');
-if (ganho > 0 && !REDUZ) voarFrente(dir, qtd, alvoId);
-}
-}
+ if (memoriaFrente.lid !== lidIdx) teleLog(lider ? 'ARQUIVO ATUALIZADO · '+lider.nome.toUpperCase()+' EM PRIMEIRO' : 'ARQUIVO ATUALIZADO · EMPATE', 'warn');
+ if (a !== memoriaFrente.i0 || b !== memoriaFrente.i1) teleLog('DADOS DO PLACAR ATUALIZADOS · PONTOS AJUSTADOS');
 } else if (!memoriaFrente){
-teleLog('SISTEMA TÁTICO ONLINE · TELEMETRIA ATIVA');
+ teleLog('PÓS-GUERRA · REGISTROS DA TEMPORADA DISPONÍVEIS');
 }
 memoriaFrente = { i0: a, i1: b, lid: lidIdx, teveDados: nDias > 0 };
 }
@@ -1071,6 +1111,7 @@ $('lan-send').addEventListener('click', lanSend);
 lanUpdate();
 setInterval(lanUpdate, 1000);
 }
+$('pos-cinzas').innerHTML = Array.from({length:28},(_,i) => '<i style="--x:'+((i*37+3)%100)+'%;--w:'+(2+i%4)+'px;--d:'+(11+i%8)+'s;--t:-'+(i%17)+'s;--dx:'+((i%2?1:-1)*(20+i%37))+'px;--c:'+(i%5===0?'#ba6d3e':'#c4bfb2')+'"></i>').join('');
 renderHeader();
 renderArena();
 renderChart();
@@ -1092,7 +1133,7 @@ if (cache && ((cache.dias||[]).length || (cache.sdrDiario||[]).length || (cache.
 // PWA — instalação como app no celular (GitHub Pages serve por https)
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
 (function(){
-var rEl = document.getElementById('rodape'); if (rEl) rEl.setAttribute('data-v', '2.7');
+var rEl = document.getElementById('rodape'); if (rEl) rEl.setAttribute('data-v', '3.2');
 var st = document.createElement('style'); st.textContent = '#rodape::after{content:" · v" attr(data-v)}'; document.head.appendChild(st);
 window.addEventListener('load', function () {
 navigator.serviceWorker.register('sw.js').then(function (reg) {
@@ -1103,7 +1144,7 @@ setInterval(function () { try { reg.update(); } catch (e) {} }, 300000);
 navigator.serviceWorker.addEventListener('controllerchange', function () { if (!window._swRecarregou) { window._swRecarregou = true; location.reload(); } });
 setInterval(function () {
 if (window._swRecarregou) return;
-fetch('versao.txt?_=' + Date.now()).then(function (r) { return r.text(); }).then(function (v) { v = (v || '').trim(); if (v && v !== '2.7') { window._swRecarregou = true; location.reload(); } }).catch(function () {});
+fetch('versao.txt?_=' + Date.now()).then(function (r) { return r.text(); }).then(function (v) { v = (v || '').trim(); if (v && v !== '3.2') { window._swRecarregou = true; location.reload(); } }).catch(function () {});
 }, 300000);
 })();
 }
